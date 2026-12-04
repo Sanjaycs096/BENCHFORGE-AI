@@ -1,0 +1,1064 @@
+# BENCHFORGE AI — PHASE 3: HARBOR VALIDATION, MUTATION TESTING & QUALITY CERTIFICATION
+
+## 1. Role and objective
+
+Act as a principal software architect, AI benchmark researcher, senior TypeScript engineer, Python testing specialist, DevSecOps engineer, Docker engineer and software quality assurance expert.
+
+Continue developing the existing BENCHFORGE AI application for the Innodata AI Hackathon.
+
+Project title: Autonomous Quality-Gated Feature Task Factory for Reliable AI Coding Evaluation.
+
+Tagline: Don't just benchmark AI. Benchmark the benchmark.
+
+Preserve the existing Phase 1 and Phase 2 architecture, application pages, services, data contracts, generated artifacts and visual identity.
+
+Do not recreate the application or replace functioning modules.
+
+Implement Phase 3 as actual working source code, not a conceptual mockup.
+
+## 2. Mandatory first operation — Recover Phase 2
+
+The previous Google AI Studio development sessions were canceled while waiting for:
+
+- A live one-candidate Gemini generation smoke test.
+- A bounded five-candidate live generation batch.
+
+Existing generation run ID:
+
+run-1796140761913-8f3bf3
+
+Before beginning new generation:
+
+1. Inspect the persisted run manifest.
+2. Inspect stage checkpoints and activity logs.
+3. Check whether a generation process is still genuinely active.
+4. Inspect completed feature contracts.
+5. Inspect generated tests and reference implementations.
+6. Inspect packaged task directories.
+7. Inspect novelty and diversity reports.
+8. Inspect static validation results.
+9. Inspect actual Gemini usage and error records.
+10. Determine the number of fully generated candidate packages.
+
+Do not assume that cancellation of the AI Studio development session means the application-level generation run failed.
+
+Use the actual persisted state to classify the run as COMPLETE, RUNNING, INTERRUPTED, FAILED, BLOCKED or PARTIAL_SUCCESS.
+
+If a run has been abandoned, safely recover its persisted checkpoint without starting a duplicate execution.
+
+Resume only missing or interrupted stages.
+
+Preserve all valid completed candidates.
+
+Do not delete existing artifacts or regenerate successful tasks unnecessarily.
+
+Use bounded individual operations with persistent checkpoints rather than holding the development session open while waiting indefinitely for a long-running generation batch.
+
+Implement stage-level progress persistence, run ownership, heartbeat tracking and safe interrupted-run recovery if these are missing.
+
+If the previous generation process cannot be recovered, generate only the remaining number of candidates within configured API budgets.
+
+If Gemini is unavailable, record the blocker and continue implementing Phase 3 using isolated automated test fixtures. Never use fixtures as actual hackathon task-generation evidence.
+
+Finalize the missing Phase 2 documentation and verification report using only actual observed results.
+
+## 3. Existing technology and baseline
+
+Retain:
+
+- Vanilla TypeScript.
+- Vite.
+- Node.js.
+- Express.
+- Official @google/genai SDK.
+- Ajv.
+- Python AST analysis.
+- Git.
+- JSON artifact persistence.
+- Existing nine-page application interface.
+- Shared CLI and HTTP service architecture.
+
+Approved repository:
+
+https://github.com/pallets/click
+
+Selected release: 8.5.1
+
+Exact baseline commit:
+
+cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+
+License: BSD-3-Clause.
+
+Harbor version: 0.25.0.
+
+Do not silently change the selected repository or baseline commit.
+
+Do not use React, Next.js, Django, Flask, FastAPI, Java or Kotlin.
+
+## 4. Mandatory operating environment separation
+
+Google AI Studio hosted preview previously lacked Docker, Harbor and pytest, and reported Python 3.11.2.
+
+Do not attempt to bypass hosted environment restrictions.
+
+Implement two explicit modes.
+
+### Hosted Preview
+
+Allowed:
+
+- Inspect generated packages.
+- Perform non-executing static validation.
+- Review requirement traceability.
+- Construct mutation candidates without executing them.
+- Configure validation policies.
+- Inspect genuine imported execution evidence.
+- Export candidate packages.
+- Display actionable local execution instructions.
+
+Not allowed:
+
+- Fake Docker execution.
+- Fake Harbor results.
+- Executing arbitrary generated code.
+- Simulated mutation scores presented as real results.
+- Certifying tasks using only static analysis.
+
+### Local Execution
+
+Required for:
+
+- Authoritative Git baseline verification.
+- Harbor compatibility checks.
+- Docker environment construction.
+- Actual NOP and Oracle runs.
+- Regression testing.
+- Mutation execution.
+- Alternative implementation evaluation.
+- Final task certification.
+
+Run privileged local operations through explicitly invoked CLI commands.
+
+The dashboard may monitor local execution artifacts, but must not expose unrestricted shell or Docker execution endpoints.
+
+## 5. Local environment readiness engine
+
+Extend EnvironmentDetector.
+
+Check actual availability and versions of:
+
+- Node.js.
+- Git.
+- Python 3.12 or newer.
+- pip.
+- pytest.
+- Docker CLI.
+- Docker daemon.
+- Harbor 0.25.0.
+- Required disk space.
+- Workspace access.
+- Required repository dependencies.
+
+Distinguish installed software from operational software.
+
+For example, Docker CLI installation does not prove Docker daemon connectivity.
+
+Implement a structured preflight report with individual checks, error messages and exact remediation commands.
+
+If prerequisites fail, return BLOCKED_ENVIRONMENT rather than pretending that validation started.
+
+Ensure the interface clearly explains why hosted-preview validation is unavailable.
+
+## 6. Authoritative baseline verification
+
+Extend the existing RepositoryManager and baseline verification workflow.
+
+Verify:
+
+- Approved upstream origin.
+- Exact full commit hash.
+- Detached HEAD checkout.
+- Clean Git working tree.
+- Repository license.
+- Dependency installation.
+- Successful pytest collection.
+- Successful execution of existing upstream tests.
+- Original source and regression test hashes.
+
+Record actual pytest node IDs using pytest collection.
+
+Do not treat static AST-discovered test identifiers as authoritative collected test cases.
+
+Reconcile every generated pass_to_pass.json manifest with actual pytest collection.
+
+Document any platform-specific skips, deselections or unavailable tests transparently.
+
+Never introduce new skip or xfail markers to conceal regressions.
+
+Keep the canonical baseline immutable.
+
+Use fresh disposable workspaces or independently built environments for all task, solution and mutation execution.
+
+## 7. Harbor 0.25.0 compatibility service
+
+Implement HarborCompatibilityService.
+
+Use the installed Harbor 0.25.0 source and CLI help as the authoritative interface.
+
+Verify:
+
+- Supported task.toml schema.
+- Custom metadata fields and placement.
+- Full base_commit metadata.
+- Environment configuration.
+- Dockerfile handling.
+- Solution script location.
+- Test script location.
+- Working directory.
+- Agent environment isolation.
+- Reward artifact location.
+- Trial result structure.
+- Timeout behavior.
+- CLI flags.
+- Output directory structure.
+
+Official hackathon commands:
+
+```bash
+harbor run -p <task_dir> -a nop -k 1 \
+  -o <out_dir> --no-delete -y
+
+harbor run -p <task_dir> -a oracle -k 1 \
+  -o <out_dir> --no-delete -y
+```
+
+Confirm these commands against the installed version.
+
+If the installed CLI differs, document the compatible command and preserve the required evaluation semantics.
+
+Do not assume compatibility merely because the generated TOML is syntactically valid.
+
+Store the compatibility report as a separate evidence artifact.
+
+## 8. Validation pipeline orchestration
+
+Implement ValidationOrchestrator using a persistent state machine.
+
+Stages:
+
+1. VALIDATION_PREFLIGHT
+2. BASELINE_INTEGRITY
+3. HARBOR_COMPATIBILITY
+4. PACKAGE_INTEGRITY
+5. PATCH_APPLICABILITY
+6. TEST_COLLECTION
+7. ENVIRONMENT_BUILD
+8. NOP_EXECUTION
+9. NOP_RESULT_ANALYSIS
+10. ORACLE_EXECUTION
+11. ORACLE_RESULT_ANALYSIS
+12. REGRESSION_INTEGRITY
+13. MUTATION_GENERATION
+14. MUTATION_EXECUTION
+15. ALTERNATIVE_IMPLEMENTATION_CHECK
+16. REPRODUCIBILITY_CHECK
+17. QUALITY_EVALUATION
+18. PASSPORT_GENERATION
+19. CERTIFICATION_DECISION
+
+Support:
+
+- Individual task validation.
+- Batch validation.
+- Cancellation.
+- Safe interruption recovery.
+- Configurable timeouts.
+- Configurable concurrency.
+- Persistent stage checkpoints.
+- Validation history.
+- Failure classification.
+- Artifact references.
+
+Default to one concurrent Docker validation task to avoid excessive local resource consumption.
+
+Do not expose arbitrary executable commands through the user interface or model output.
+
+## 9. Real Harbor execution engine
+
+Implement HarborRunner.
+
+Use trusted executable paths and validated argument arrays.
+
+Do not use shell strings assembled from untrusted input.
+
+For every trial, record:
+
+- Run ID.
+- Task ID and version.
+- Agent type.
+- Actual command and redacted arguments.
+- Harbor version.
+- Exact baseline commit.
+- Task package hash.
+- Container environment identity.
+- Start and completion timestamps.
+- Duration.
+- Process exit code.
+- Timeout status.
+- Trial result path.
+- Actual reward.
+- Verifier logs.
+- Feature test results.
+- Regression test results.
+- Infrastructure errors.
+
+Use separate output directories for NOP and Oracle trials.
+
+Never reuse stale reward files or prior trial results.
+
+Validate the result structure against the installed Harbor version.
+
+The numerical Harbor reward alone is insufficient to establish certification.
+
+Require corresponding structured test evidence.
+
+## 10. NOP baseline validation
+
+Execute the NOP agent against an untouched baseline task environment.
+
+Expected result:
+
+- Reward: 0.0.
+- Existing regression tests pass.
+- Required new feature behavior is absent.
+- Generated fail-to-pass tests fail for the intended missing feature.
+- No unrelated environment failures.
+- No uncontrolled collection failures.
+- No reference implementation present.
+
+Distinguish intended missing-feature failures from:
+
+- Import errors unrelated to the task.
+- Missing dependencies.
+- Malformed tests.
+- Python syntax errors.
+- Docker failures.
+- Timeout failures.
+- Unexpected pytest collection errors.
+- Missing result artifacts.
+
+A zero reward caused by infrastructure failure is not a successful NOP validation.
+
+Require each designated fail-to-pass test to demonstrate missing behavior at baseline. Tests intended to pass on both baseline and solution must be classified separately as compatibility or regression checks.
+
+Reject tasks whose proposed feature already passes the baseline tests.
+
+## 11. Oracle validation
+
+Execute the Oracle agent using the generated reference solution.
+
+Requirements:
+
+- Start from a fresh baseline environment.
+- Apply the exact reference patch.
+- Verify patch application.
+- Preserve original tests and verifier infrastructure.
+- Run all generated feature tests.
+- Run required regression tests.
+- Produce actual reward 1.0.
+- Produce structured passing evidence.
+
+Reject:
+
+- Failed patch application.
+- Partial reference implementations.
+- Feature-test failures.
+- Regression failures.
+- Unexpected skipped tests.
+- Missing or malformed results.
+- Modified verifier scripts.
+- Reward manipulation.
+
+Only genuine successful execution can satisfy the Oracle gate.
+
+## 12. Deterministic reward engine
+
+Implement a trusted deterministic reward calculation service.
+
+Rules:
+
+- If infrastructure or test execution is invalid, classify the result as INVALID and do not produce a misleading valid reward.
+- If any required regression fails, reward is 0.0.
+- If all required feature tests and regression tests pass, reward is 1.0.
+- Otherwise, reward is passed required feature tests divided by total required feature tests.
+
+Use structured pytest execution data, such as validated JUnit XML or an appropriate trusted pytest plugin.
+
+Do not rely only on terminal string matching.
+
+Handle parameterized pytest tests correctly.
+
+Reject missing, duplicated or unexpected test identities.
+
+Prevent stale rewards, competing reward files and malformed results from being accepted.
+
+Use the reward format required by Harbor 0.25.0.
+
+Keep reward computation independent of Gemini.
+
+## 13. Regression integrity and anti-tampering
+
+Implement RegressionIntegrityService.
+
+Calculate hashes of:
+
+- Original upstream test files.
+- Generated feature tests.
+- Regression manifests.
+- Verifier scripts.
+- Reward computation code.
+- Frozen feature contracts.
+
+Verify integrity before and after solution application and execution.
+
+Protect original regression tests from modification.
+
+Prevent the solution-generation agent from changing test behavior, pytest configuration or verifier infrastructure.
+
+Validate that the expected regression suite actually runs.
+
+Prevent false passes caused by test deletion, test deselection or test-result substitution.
+
+Where Harbor supports stronger verifier isolation, use the supported configuration and document it.
+
+Acknowledge that ordinary Docker isolation and file hashing alone do not prove complete resistance to adversarial reward hacking.
+
+## 14. Mutation Laboratory — core innovation
+
+Implement a real MutationEngine for generated Python reference implementations.
+
+The objective is to establish whether generated tests can detect plausible incorrect implementations.
+
+Generate controlled mutations only in disposable copies of reference implementation changes.
+
+Use Python AST analysis to identify relevant mutation locations.
+
+Supported mutation categories should include:
+
+- Boolean condition inversion.
+- Comparison boundary changes.
+- Removed validation conditions.
+- Incorrect return values.
+- Logical operator substitution.
+- Incorrect default handling.
+- Omitted error handling.
+- Incorrect ordering where relevant.
+- Missing feature-specific state updates.
+
+Prefer mutation sites introduced or modified by the reference patch.
+
+Each mutant must contain a single identifiable behavioral mutation wherever practical.
+
+Never mutate:
+
+- Hidden tests.
+- Regression tests.
+- Reward calculation.
+- Harbor verifier scripts.
+- Task metadata.
+- Security infrastructure.
+
+Generate a unique mutant ID and record:
+
+- Original task ID and version.
+- Mutation operator.
+- Source file.
+- Source location.
+- Original behavior.
+- Mutated behavior.
+- Patch hash.
+- Related requirement IDs.
+
+Execute each valid mutant in a fresh isolated environment.
+
+Classify results as:
+
+- KILLED: Valid mutation causes at least one relevant test to fail.
+- SURVIVED: Valid mutation passes the required tests.
+- INVALID: Mutation cannot be constructed or executed correctly.
+- EQUIVALENT: Independently justified behaviorally equivalent mutation.
+- UNRESOLVED: Equivalence or execution outcome cannot be established.
+- TIMEOUT: Execution exceeds configured limits.
+
+Do not count syntax errors, setup failures or container crashes as successful mutant kills.
+
+A surviving mutant must not automatically be classified as equivalent.
+
+Record explicit justification for excluding equivalent mutants.
+
+Calculate:
+
+Mutation score = killed / (killed + survived) × 100
+
+Report invalid, equivalent, unresolved and timeout counts separately.
+
+If no eligible mutants are available, report mutation score as NOT_EVALUABLE instead of 100%.
+
+Initially target 5–10 meaningful mutants per task, subject to runtime budgets.
+
+Default minimum mutation score: 80%.
+
+Require sufficient eligible mutants and no unexplained execution failures before accepting mutation evidence.
+
+Display actual test-to-mutant relationships.
+
+## 15. Alternative implementation and fairness checks
+
+Add a bounded AlternativeImplementationEvaluator.
+
+This is an additional quality check designed to detect overly restrictive hidden tests.
+
+For selected tasks, generate a second valid implementation using only:
+
+- The frozen feature contract.
+- The approved baseline repository context.
+
+Do not provide hidden tests or the first reference patch to the alternative solution author.
+
+Where feasible, require a meaningfully different implementation approach.
+
+Run the same feature and regression tests against the alternative implementation.
+
+If it fails, investigate whether:
+
+- The alternative solution is incorrect.
+- The specification is ambiguous.
+- Tests enforce undocumented implementation details.
+
+Do not assume that every alternative implementation failure proves test unfairness.
+
+Record this check as supplementary evidence.
+
+Do not claim fairness is fully proven by one alternative implementation.
+
+Keep this feature bounded and optional if API or execution budgets are insufficient.
+
+## 16. Bounded automated repair engine
+
+Implement RepairOrchestrator.
+
+Classify failures before attempting repairs.
+
+Failure categories:
+
+- Environment configuration.
+- Patch applicability.
+- Incorrect reference implementation.
+- Ambiguous feature specification.
+- Invalid generated test.
+- Missing requirement coverage.
+- Weak mutation detection.
+- Upstream feature overlap.
+- Duplicate behavior.
+
+Repair policy:
+
+- Infrastructure failures: Correct trusted configuration only.
+- Incorrect solution: Regenerate the reference implementation from the same frozen contract.
+- Invalid tests: Require explicit contract-based justification and independent review.
+- Ambiguous contract: Create a new contract version and regenerate dependent artifacts.
+- Surviving mutants: Strengthen tests only when the behavior is required by the contract.
+- Existing or duplicate feature: Reject and replace the candidate.
+
+Do not modify tests simply to make a failing reference implementation pass.
+
+Do not provide hidden test contents to the independent solution author during repairs.
+
+Use sanitized failure categories where appropriate.
+
+Default maximum repair attempts: two per candidate.
+
+Store the original artifact, revised artifact, reason, hashes, model usage and validation history.
+
+Any material contract, test, patch or environment change invalidates previous certification evidence.
+
+Re-run the necessary validation stages after changes.
+
+## 17. Reproducibility engine
+
+Implement ReproducibilityService.
+
+For each certification candidate:
+
+- Repeat NOP execution in a fresh environment.
+- Repeat Oracle execution in a fresh environment.
+- Compare baseline identity.
+- Compare artifact hashes.
+- Compare test identities.
+- Compare numerical rewards.
+- Compare relevant test outcomes.
+
+Record image identities and dependency versions.
+
+Use at least two NOP and two Oracle executions for final certification under the proposed internal policy.
+
+Do not claim full reproducibility merely because the same stored result is read twice.
+
+Identify flaky tests and inconsistent outcomes.
+
+Do not promise deterministic AI generation merely because a random seed is configured.
+
+## 18. Task Quality Index and acceptance policy
+
+Implement QualityEvaluationService.
+
+Mandatory gates:
+
+- Verified local baseline.
+- Clean and pinned starting commit.
+- Harbor-compatible package.
+- Reference patch applies successfully.
+- Novelty screening completed without identified implemented overlap.
+- Substantive diversity within the accepted collection.
+- NOP reward equals 0.0.
+- Intended baseline feature-test failures confirmed.
+- Oracle reward equals 1.0.
+- Required regression tests pass.
+- Original test integrity preserved.
+- All explicit requirements mapped to tests.
+- Valid mutation evidence meeting configured threshold.
+- Repeated validation results consistent.
+- No unresolved critical security or execution failures.
+
+A failed mandatory gate cannot be overridden by a high weighted score.
+
+For supplementary quality scoring, use the proposed internal weights:
+
+- Novelty evidence: 20%.
+- Mutation effectiveness: 25%.
+- Requirement mapping coverage: 25%.
+- Reproducibility: 20%.
+- Behavioral diversity: 10%.
+
+Quality score is the weighted sum of normalized component scores.
+
+Define and document an evidence-backed rubric for every component.
+
+Do not generate arbitrary novelty or diversity percentages using an LLM without a transparent scoring rubric.
+
+If required scoring inputs are unavailable, report an incomplete score rather than inventing values.
+
+Default internal quality threshold: 85/100.
+
+These thresholds are project-defined quality policies, not official Innodata judging weights.
+
+Do not allow a manual UI control to mark a task certified.
+
+Certification must be derived from immutable evidence and current artifact identity.
+
+## 19. Task Quality Passport
+
+Implement QualityPassportService.
+
+Generate machine-readable quality_passport.json for every fully accepted task.
+
+For rejected or unverified tasks, generate clearly labeled assessment reports rather than certification passports.
+
+The passport should include:
+
+- Passport schema version.
+- Task ID and task version.
+- Task title.
+- Feature domain.
+- Repository URL.
+- Full baseline commit.
+- Upstream license.
+- Baseline verification evidence.
+- Generation run ID.
+- Model and prompt versions.
+- Feature contract hash.
+- Novelty evidence references.
+- Diversity evidence references.
+- Requirement traceability.
+- Harbor version.
+- NOP execution evidence.
+- Oracle execution evidence.
+- Regression results.
+- Mutation statistics.
+- Mutation score.
+- Reproducibility results.
+- Alternative implementation findings when available.
+- Quality index and scoring policy.
+- Package artifact hashes.
+- Execution timestamps.
+- Certification decision.
+- Known limitations.
+
+Calculate the passport hash over a documented canonical representation.
+
+A SHA-256 hash is an integrity identifier, not a digitally signed third-party certificate.
+
+Provide a passport verification command that recomputes artifact hashes and verifies evidence consistency.
+
+Mark passports stale if referenced artifacts change.
+
+Store passports outside the agent-facing task environment.
+
+## 20. Collection-level validation
+
+Implement CollectionValidator.
+
+The final submission must contain five substantively different feature-development tasks generated from the same verified baseline.
+
+Verify:
+
+- At least five eligible certified tasks.
+- Exactly the required five selected for the final submission collection.
+- Common approved repository and baseline.
+- No duplicate task IDs.
+- No substantive feature duplication.
+- Valid individual quality passports.
+- Valid task package integrity.
+- Independent validation evidence.
+- Complete submission manifest.
+
+If a candidate fails certification, preserve its rejection evidence and request a replacement candidate through the existing factory within configured generation budgets.
+
+Do not manually construct five tasks merely to satisfy the required count.
+
+If fewer than five tasks qualify, mark the collection INCOMPLETE.
+
+Never fabricate the remaining tasks.
+
+## 21. Frontend upgrades
+
+Preserve the existing nine-page interface and professional dark engineering theme.
+
+### Overview Dashboard
+
+Display actual:
+
+- Generated candidate count.
+- Validated task count.
+- Certified task count.
+- Rejected task count.
+- NOP success rate.
+- Oracle success rate.
+- Regression status.
+- Mutation score summary.
+- Collection readiness.
+
+Unavailable values must display Not Run, Unknown or Blocked instead of invented zeros or percentages.
+
+### Validation Center
+
+Implement:
+
+- Individual task validation status.
+- Batch validation configuration.
+- Environment readiness checks.
+- NOP and Oracle result matrix.
+- Actual trial durations.
+- Feature and regression result details.
+- Failure classification.
+- Execution log inspection.
+- Validation history.
+- Local command instructions.
+- Safe evidence import.
+
+### Mutation Laboratory
+
+Implement:
+
+- Mutation candidate inspection.
+- Source location and diff preview.
+- Mutation operator filters.
+- Killed and surviving mutant counts.
+- Invalid and unresolved mutant counts.
+- Actual mutation scores.
+- Test-to-mutant effectiveness matrix.
+- Requirement-level mutation coverage.
+- Mutation evidence export.
+
+### Task Registry
+
+Add:
+
+- Validation history.
+- Quality gate results.
+- Certification status.
+- Quality index.
+- Passport preview.
+- Artifact integrity status.
+- Evidence links.
+
+### Generation Workspace
+
+Show recovered Phase 2 runs and actual generation progress.
+
+Allow safe continuation of incomplete runs.
+
+### Agent Activity Monitor
+
+Display actual validation, mutation, repair and certification events with measured durations.
+
+### Evidence & Reports
+
+Provide real downloads for:
+
+- Validation reports.
+- Raw Harbor logs.
+- Feature and regression test results.
+- Mutation reports.
+- Quality passports.
+- Collection manifest.
+- Certified task ZIP archive.
+- Rejected candidate evidence.
+- Technical summary reports.
+
+### System Settings
+
+Add configurable validation timeouts, mutation budget, repair budget, reproducibility count and quality policy.
+
+All changes must be validated and recorded.
+
+## 22. Evidence import
+
+Implement a secure local evidence import workflow so that real validation performed outside AI Studio can be viewed in the dashboard.
+
+Validate imported manifests and result schemas.
+
+Verify package and baseline hashes against the current registry.
+
+Reject inconsistent, malformed or oversized evidence.
+
+Protect against ZIP path traversal and unexpected archive entries.
+
+Distinguish locally generated evidence from externally imported evidence.
+
+Do not treat a user-editable JSON reward field as sufficient proof of actual execution.
+
+Imported evidence must remain labeled as imported and independently verifiable.
+
+## 23. Local CLI commands
+
+Extend the existing package.json scripts and shared service container.
+
+Provide working equivalents of:
+
+```bash
+npm run doctor
+npm run gemini:check
+npm run repo:prepare -- --release 8.5.1
+npm run baseline:verify
+npm run repo:analyze
+npm run factory:status
+npm run factory:generate -- --count 5
+npm run tasks:check
+npm run harbor:check
+npm run validate:task -- --task-id <task-id>
+npm run validate:batch
+npm run mutation:run -- --task-id <task-id>
+npm run quality:assess
+npm run passport:verify -- --task-id <task-id>
+npm run collection:check
+npm run evidence:export
+```
+
+Only advertise commands that actually exist.
+
+Use explicit local CLI invocation for privileged execution.
+
+Ensure the core pipeline works without launching the web interface.
+
+Provide a single documented workflow that prepares the baseline, generates candidates, validates them and exports the final collection.
+
+## 24. Security requirements
+
+Preserve all previous security controls.
+
+Additionally:
+
+- Never execute generated code directly on the host.
+- Run generated implementations and tests inside isolated disposable containers.
+- Do not mount the host Docker socket inside generated task environments.
+- Do not mount user home directories or secret files.
+- Use minimal container privileges.
+- Apply resource limits and execution timeouts.
+- Restrict network access during test execution.
+- Do not transmit Gemini API credentials into task containers.
+- Use trusted Dockerfile and verifier templates.
+- Protect the original repository.
+- Prevent workspace path escapes.
+- Validate imported artifacts.
+- Redact secrets from logs.
+- Clean up only containers and temporary resources owned by the current operation.
+- Do not delete unrelated Docker containers, images or user data.
+
+Clearly document remaining isolation limitations.
+
+## 25. Automated verification tests
+
+Preserve and rerun all existing Phase 1 and Phase 2 tests.
+
+Add meaningful tests covering:
+
+- Interrupted generation recovery.
+- Duplicate-run prevention.
+- Environment readiness classification.
+- Harbor configuration validation.
+- Harbor result parsing.
+- Valid and invalid reward handling.
+- NOP failure classification.
+- Oracle failure classification.
+- Regression integrity.
+- Parameterized pytest node IDs.
+- Missing or duplicated test results.
+- Patch tampering.
+- Mutation candidate construction.
+- Mutation result classification.
+- Mutation score calculation.
+- Equivalent-mutant handling.
+- Repair attempt limits.
+- Quality score calculations.
+- Mandatory gate enforcement.
+- Passport generation.
+- Passport invalidation after artifact changes.
+- Collection diversity.
+- Evidence import security.
+- False certification prevention.
+
+Use mocked subprocess and model responses only in controlled automated tests.
+
+Mocked Harbor trials must never become production validation artifacts.
+
+Run actual application build, TypeScript checking and automated tests supported by the environment.
+
+If Docker is unavailable, clearly separate tested orchestration logic from untested Docker integration.
+
+## 26. Live local validation sequence
+
+When real local prerequisites are available:
+
+1. Recover Phase 2 candidates.
+2. Verify the exact local baseline.
+3. Verify Harbor 0.25.0 compatibility.
+4. Validate one complete task using NOP and Oracle.
+5. Inspect structured regression evidence.
+6. Execute a small mutation batch.
+7. Confirm quality assessment behavior.
+8. Validate remaining candidates.
+9. Repair or reject failed candidates.
+10. Generate replacements if needed.
+11. Perform repeated NOP and Oracle checks.
+12. Generate passports.
+13. Validate the five-task collection.
+14. Export actual execution evidence.
+
+If the current hosted environment cannot execute these operations, implement the complete local workflow and mark execution readiness as LOCAL_EXECUTION_REQUIRED.
+
+Never claim that this sequence was executed unless actual execution evidence exists.
+
+## 27. Documentation
+
+Update:
+
+- README.md
+- docs/ARCHITECTURE.md
+- docs/HACKATHON_COMPLIANCE.md
+- docs/LOCAL_EXECUTION.md
+- docs/PHASE_2_REPORT.md
+- docs/THREAT_MODEL.md
+
+Create:
+
+- docs/PHASE_3_REPORT.md
+- docs/HARBOR_VALIDATION.md
+- docs/MUTATION_ENGINE.md
+- docs/QUALITY_POLICY.md
+- docs/QUALITY_PASSPORT.md
+- docs/FAILURE_RECOVERY.md
+- docs/REPRODUCIBILITY.md
+- docs/PHASE_4_HANDOFF.md
+
+Document every actual tool and model used.
+
+Include known limitations, failure cases, manual fixes and evidence references.
+
+Do not add invented successful execution logs.
+
+## 28. Phase 3 acceptance criteria
+
+Source implementation acceptance:
+
+- Phase 2 recovery logic implemented.
+- Harbor compatibility service implemented.
+- Validation orchestration implemented.
+- NOP and Oracle runners implemented.
+- Deterministic reward calculation implemented.
+- Regression integrity protection implemented.
+- Mutation engine implemented.
+- Bounded repair implemented.
+- Reproducibility checks implemented.
+- Evidence-backed quality assessment implemented.
+- Quality passport generation implemented.
+- Collection validation implemented.
+- Updated UI functionality works.
+- Local CLI commands exist.
+- Build succeeds.
+- Type checking succeeds.
+- Automated tests pass.
+- Documentation complete.
+
+Full execution acceptance additionally requires:
+
+- Verified local baseline.
+- Five distinct genuinely generated feature tasks.
+- Actual Harbor NOP reward 0.0 for every accepted task.
+- Actual Harbor Oracle reward 1.0 for every accepted task.
+- Successful regression evidence.
+- Valid mutation execution evidence.
+- Consistent repeated validation.
+- Valid quality passports.
+- Complete certified collection.
+
+Do not declare full Phase 3 completion when local execution remains unavailable.
+
+## 29. Final factual completion report
+
+Provide a concise implementation report containing:
+
+1. Recovered Phase 2 run status.
+2. Actual number of recovered candidate packages.
+3. Actual candidate titles and feature domains.
+4. Gemini connectivity and generation status.
+5. Implemented Phase 3 modules.
+6. Created and modified files.
+7. CLI commands and backend interfaces.
+8. Harbor compatibility findings.
+9. Actual baseline verification status.
+10. Actual NOP and Oracle results, if executed.
+11. Actual regression test results.
+12. Actual mutation results, if executed.
+13. Actual certification count.
+14. Quality passport artifact paths.
+15. Build, type-check and automated test results.
+16. Security and integrity protections.
+17. Runtime blockers.
+18. Exact manual local execution commands.
+19. Phase 4 readiness assessment.
+
+Use these separate completion classifications:
+
+- SOURCE_IMPLEMENTATION_COMPLETE
+- LIVE_GENERATION_VERIFIED
+- LOCAL_EXECUTION_REQUIRED
+- HARBOR_VALIDATION_VERIFIED
+- CERTIFIED_COLLECTION_COMPLETE
+
+Only assign statuses supported by actual evidence.
+
+Do not leave the development session waiting indefinitely for generation or validation runs. Persist state, report the actual status, and finish all independently implementable source work.
+
+Start by recovering run-1796140761913-8f3bf3, then implement BENCHFORGE AI Phase 3.

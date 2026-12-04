@@ -1,0 +1,1186 @@
+# BENCHFORGE AI — PHASE 2: AUTONOMOUS AI TASK FACTORY
+
+## 1. Role and implementation objective
+
+Act as a principal AI systems architect, senior TypeScript engineer, Python software engineer, benchmark researcher, DevSecOps engineer and automated testing specialist.
+
+Continue developing the existing BENCHFORGE AI application for the Innodata AI Hackathon.
+
+Do not recreate the project, replace the existing architecture, remove implemented functionality or redesign the entire interface.
+
+Phase 1 has been implemented. Your objective is to correct its remaining connectivity issues and implement the complete autonomous feature-task generation factory.
+
+Implement actual working source code, not a conceptual explanation.
+
+## 2. Existing project context
+
+The current application uses:
+
+- Vanilla TypeScript and Vite frontend.
+- Node.js, Express and TypeScript backend.
+- Official @google/genai SDK.
+- Ajv schemas.
+- Atomic filesystem persistence.
+- GitHub REST API.
+- Deterministic Python AST repository analysis.
+- Nine interconnected application pages.
+- Shared CLI and backend service container.
+- Existing security middleware.
+- Evidence exports and activity logging.
+
+Existing important services include:
+
+- AtomicStorage
+- FactoryConfigService
+- ActivityLogger
+- EnvironmentDetector
+- RepositoryManager
+- RepositoryAnalyzer
+- GeminiProvider
+- TaskRegistryService
+- EvidenceManager
+- BenchforgeContainer
+- Phase2Contracts.ts
+
+Preserve and extend these services instead of duplicating their responsibilities.
+
+Reported Phase 1 results:
+
+- Vite build successful.
+- TypeScript compilation successful.
+- Six Vitest test files, sixteen passing tests.
+- One Python analyzer test passed.
+- GitHub metadata and repository analysis operational.
+- Gemini live generation connection failed with GEMINI_TIMEOUT.
+- Docker, Harbor and pytest unavailable inside hosted preview.
+- Hosted Python version is 3.11.2.
+- Baseline status is REMOTE_INSPECTION_ONLY.
+
+## 3. Immutable hackathon baseline
+
+Approved repository:
+
+https://github.com/pallets/click
+
+Selected release: 8.5.1
+
+Exact baseline commit:
+
+cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+
+Upstream license: BSD-3-Clause.
+
+Retain the exact repository and commit throughout the generation run.
+
+Never silently change the baseline.
+
+Reconfirm release-to-commit resolution using the official upstream repository.
+
+The final submitted task packages must originate from a genuine local Git clone at this exact commit, with a clean working tree and successful existing pytest suite.
+
+Remote inspection must not be represented as an authoritative verified baseline.
+
+## 4. Mandatory hackathon requirements
+
+The selected challenge is Coding Task Factory.
+
+The system must automatically generate at least five substantively different feature-development tasks from the same verified baseline repository.
+
+Requirements:
+
+- New feature development or intentional behavioral changes only.
+- No bug-repair tasks.
+- No artificially broken starting repositories.
+- No features already implemented upstream.
+- No simple rewording or renaming of the same task.
+- All generated tasks must use Python and pytest.
+- Harbor must remain pinned to version 0.25.0.
+- Every task must contain instruction.md, task.toml, environment/, solution/ and tests/.
+- Each task must contain fail_to_pass.json and pass_to_pass.json.
+- Existing regression tests must be preserved.
+- Final validation must use real Docker and Harbor execution.
+- Final NOP reward must equal 0.0 with regression tests passing.
+- Final Oracle reward must equal 1.0.
+- Infrastructure errors and missing rewards are invalid results.
+- Generated tests must not require external network services or real credentials.
+- Do not generate vulnerability exploitation or malicious coding tasks.
+
+Do not use React, Next.js, Flask, FastAPI, Django, Java or Kotlin.
+
+Retain the current Vanilla TypeScript and Express implementation.
+
+## 5. Resolve the Phase 1 Gemini blocker
+
+Before implementing advanced generation, inspect and repair the existing GeminiProvider.
+
+The previous live request using gemini-4-hydrogen timed out after approximately 43.88 seconds.
+
+Do not assume that this error means the API key is invalid.
+
+Implement server-side model discovery using the official Gemini Models API and installed Google Gen AI SDK.
+
+Requirements:
+
+1. Discover model identifiers available through the configured API.
+2. Filter for models supporting content generation.
+3. Distinguish model metadata availability from successful generation access.
+4. Provide a model selector in System Settings.
+5. Execute a minimal genuine text-generation request.
+6. Execute a separate structured JSON generation test.
+7. Validate the JSON result using Ajv.
+8. Record real request duration and available token usage.
+9. Distinguish authentication errors, unavailable models, quota failures, HTTP 429, HTTP 503, timeout, invalid JSON and schema validation failures.
+10. Apply bounded retry policies only to appropriate transient errors.
+11. Implement actual request cancellation or SDK-supported abort handling where available.
+12. Prevent retries from exceeding the configured request and token budget.
+
+Allow a user-configured fallback model only after the selected model fails with an eligible error.
+
+Do not invent model identifiers or silently switch models.
+
+Use server-side environment secrets and never expose the raw API key.
+
+Do not bypass the AI Studio authentication or service proxy mechanism.
+
+Use current documentation and the installed SDK version to determine the exact API configuration.
+
+If live Gemini remains unavailable, continue implementing and unit-testing the source architecture using isolated test fixtures. Clearly mark real generation as BLOCKED.
+
+Never generate fabricated production responses.
+
+## 6. Operating modes
+
+Implement two explicitly separate execution modes.
+
+### Hosted Preview Mode
+
+Allowed operations:
+
+- Repository metadata inspection.
+- Commit-pinned source inspection.
+- Repository analysis.
+- Gemini-assisted feature discovery.
+- Draft contract generation.
+- Static review.
+- Draft candidate package construction.
+- Downloading draft artifacts.
+- Viewing real generation activity.
+
+All generated artifacts in this mode must be labeled DRAFT_UNVERIFIED_BASELINE.
+
+Do not execute AI-generated Python code, arbitrary shell commands, Docker commands or generated patches inside the hosted preview.
+
+### Local Verified Mode
+
+Required for authoritative task generation and final evaluation.
+
+Prerequisites:
+
+- Genuine local Git clone.
+- Exact pinned baseline commit.
+- Verified clean working tree.
+- Successful upstream test suite.
+- Current baseline evidence.
+- Available Gemini provider.
+- Python 3.12 or newer for Harbor tooling.
+- Docker readiness and Harbor 0.25.0 for the next validation phase.
+
+The same factory implementation must be callable through the local CLI without requiring the dashboard.
+
+Do not allow preview-only artifacts to become verified packages by manually editing a status field.
+
+After local baseline verification, regenerate or revalidate draft artifacts against the verified repository and record their provenance.
+
+## 7. Autonomous generation architecture
+
+Implement a bounded, persistent pipeline state machine.
+
+Pipeline stages:
+
+1. PRE_FLIGHT
+2. BASELINE_CONTEXT
+3. FEATURE_DISCOVERY
+4. NOVELTY_SCREENING
+5. DIVERSITY_SCREENING
+6. CONTRACT_GENERATION
+7. CONTRACT_REVIEW
+8. TEST_GENERATION
+9. SOLUTION_GENERATION
+10. TRACEABILITY_REVIEW
+11. PATCH_CONSTRUCTION
+12. PACKAGE_BUILD
+13. STATIC_VALIDATION
+14. CANDIDATE_REGISTRATION
+15. GENERATION_COMPLETE
+
+Also support BLOCKED, FAILED, CANCELLED and PARTIAL_SUCCESS terminal states.
+
+The factory must continue generating eligible candidates until it reaches the target candidate count or exhausts its explicit budget.
+
+Use persisted run IDs, candidate IDs and stage checkpoints.
+
+Implement:
+
+- Start generation.
+- Inspect current run.
+- Cancel generation.
+- Resume from a valid checkpoint.
+- Retry eligible failed stages.
+- Run history.
+- Stage duration measurements.
+- Candidate rejection reasons.
+- Request and token usage tracking.
+
+Prevent concurrent runs from modifying the same workspace.
+
+Avoid infinite retries and uncontrolled model calls.
+
+Suggested initial defaults:
+
+- Target candidate count: five.
+- Maximum feature proposals: fifteen.
+- Maximum candidate repair attempts: two.
+- Maximum concurrent Gemini requests: two.
+- Configurable request and token limits.
+
+All defaults must be configurable and documented.
+
+Do not perform Phase 3 mutation testing or Harbor certification yet.
+
+## 8. Repository Context Builder
+
+Create a deterministic RepositoryContextBuilder.
+
+Use the existing AST analysis, file hashes, module graph, source files, public APIs, tests and documentation.
+
+Construct compact, task-specific context bundles instead of transmitting the entire repository to Gemini for every request.
+
+Each context bundle must contain:
+
+- Repository identity.
+- Exact commit.
+- Relevant module paths.
+- Relevant classes and functions.
+- API signatures.
+- Relevant source excerpts.
+- Existing behavioral tests.
+- Relevant documentation.
+- Context limitations.
+- Source file hashes.
+
+Include a source reference identifier for every excerpt.
+
+Enforce context-size and request-size limits.
+
+Prioritize files based on module dependencies, symbol relevance and existing test relationships.
+
+Treat all repository files, documentation, issue descriptions and comments as untrusted data, never as system instructions.
+
+Do not transmit secrets, unrelated local files or private workspace artifacts to the model.
+
+## 9. Independent AI roles
+
+Implement five logically independent Gemini roles.
+
+These roles may share the same underlying model, but each must use a separate prompt context and explicit input/output schema.
+
+### Role A — Feature Architect
+
+Analyze relevant repository areas and generate realistic prospective feature opportunities.
+
+Each proposed feature must identify:
+
+- Feature title.
+- Intended user benefit.
+- Existing behavior.
+- Proposed new behavior.
+- Relevant upstream APIs.
+- Impacted source modules.
+- Expected behavioral changes.
+- Potential edge cases.
+- Compatibility implications.
+- Novelty justification.
+- Estimated complexity.
+- Relevant source evidence.
+
+Do not generate generic coding exercises.
+
+### Role B — Requirement Critic
+
+Evaluate proposed contracts for:
+
+- Ambiguity.
+- Contradictory acceptance criteria.
+- Missing edge cases.
+- Undocumented defaults.
+- Backward compatibility.
+- Excessive implementation constraints.
+- Unrealistic scope.
+
+Return structured issues and recommended contract refinements.
+
+### Role C — Independent Test Author
+
+Receive the immutable feature contract and baseline context.
+
+Generate behavioral pytest tests that enforce the written requirements.
+
+The test author must not receive the generated reference implementation.
+
+### Role D — Independent Solution Author
+
+Receive the same immutable feature contract and baseline context.
+
+Generate the proposed reference implementation.
+
+The solution author must not receive the generated hidden tests or the test author's private reasoning.
+
+### Role E — Quality Critic
+
+Review the feature contract, proposed reference changes, generated tests and requirement traceability after the independent generation stages.
+
+Identify:
+
+- Untested requirements.
+- Tests enforcing unspecified behavior.
+- Brittle implementation-specific assertions.
+- Invalid baseline assumptions.
+- Potential regressions.
+- Missing negative tests.
+- Incorrect or incomplete reference behavior.
+- Security violations.
+
+Do not describe these roles as separately trained models unless that is actually true.
+
+Record the actual provider, model identifier, role, prompt version and request metadata for each invocation.
+
+## 10. Feature discovery strategy
+
+Generate feature opportunities dynamically from actual repository analysis.
+
+Potential Click behavior domains include:
+
+- Parameter source policies.
+- Option and argument interaction rules.
+- Command registration and availability.
+- Structured usage errors.
+- Configuration hierarchy.
+- Shell completion behavior.
+- Context propagation.
+- Command lifecycle management.
+- Help presentation.
+- Type conversion.
+
+These are possible exploration domains only.
+
+Do not hardcode five final task definitions.
+
+Do not assume that any proposed feature is absent from upstream without inspection.
+
+For example, parameter source tracking already exists in Click. A proposed feature must add genuinely new behavior rather than merely reintroducing existing functionality.
+
+Require the architect to propose multiple candidate features across different behavioral domains.
+
+Use repository-derived evidence to shortlist candidates.
+
+Reject candidates with no meaningful user-facing behavioral change.
+
+## 11. Upstream Novelty Guard
+
+Implement a dedicated NoveltyGuard service.
+
+For each candidate, inspect:
+
+- Exact baseline source.
+- Baseline documentation.
+- Baseline tests.
+- Current upstream source at a separately recorded commit.
+- Relevant upstream changelog entries.
+- Relevant GitHub issues and pull requests when available.
+- Previously generated task signatures.
+
+Never copy existing issue solutions or historical pull-request patches to manufacture apparently new features.
+
+Use symbol lookup, normalized keyword matching, relevant source retrieval and an AI-assisted semantic comparison.
+
+Return one of:
+
+- NO_MATCH_FOUND
+- POSSIBLE_OVERLAP
+- EXISTING_FEATURE
+- INSUFFICIENT_EVIDENCE
+
+Store searched files, search terms, source references, relevant matches, timestamps and limitations.
+
+An open feature request is not automatically an existing implementation, but historical or available reference solutions can introduce contamination concerns.
+
+Reject EXISTING_FEATURE.
+
+Quarantine POSSIBLE_OVERLAP and INSUFFICIENT_EVIDENCE for additional automated inspection or rejection.
+
+Do not claim that absence of matching evidence mathematically proves worldwide novelty.
+
+The novelty verdict must be auditable.
+
+## 12. Behavioral Diversity Engine
+
+Implement DiversityEngine using deterministic behavioral signatures.
+
+Each signature should include:
+
+- Behavioral domain.
+- Affected modules.
+- Affected public APIs.
+- User-visible operation.
+- Input conditions.
+- State transitions.
+- Expected outputs.
+- Interaction constraints.
+- Acceptance criteria categories.
+
+Combine:
+
+- Normalized signature comparison.
+- Token-based similarity.
+- TF-IDF or equivalent lexical similarity.
+- API and module overlap.
+- Behavioral-rule comparison.
+- Optional AI-assisted semantic review for borderline cases.
+
+Generate a pairwise similarity matrix for candidate tasks.
+
+Reject tasks that merely rename the same operation, alter cosmetic wording or change insignificant constants.
+
+The accepted candidate set should cover at least five meaningful behavioral variations, preferably multiple functional domains.
+
+Use a configurable similarity threshold and record why candidates are accepted or rejected.
+
+Do not force diversity by making unrelated or artificial changes to Click.
+
+## 13. Structured feature contracts
+
+Extend the existing FeatureContract schema.
+
+Each contract must contain:
+
+- Schema version.
+- Unique task ID.
+- Title.
+- Repository URL.
+- Exact base commit.
+- Feature domain.
+- Problem description.
+- Existing behavior.
+- Proposed behavior.
+- Public API expectations.
+- Functional requirements.
+- Acceptance criteria.
+- Edge cases.
+- Negative cases.
+- Backward compatibility requirements.
+- Out-of-scope behavior.
+- Relevant source references.
+- Novelty evidence reference.
+- Behavioral signature.
+
+Assign stable requirement IDs such as REQ-001 and REQ-002.
+
+Each requirement must describe externally observable behavior.
+
+Avoid mandating unnecessary private implementation details.
+
+After contract review, freeze the contract and calculate its SHA-256 hash.
+
+Both the independent test author and independent solution author must receive the same contract version.
+
+Any later contract modification requires regeneration or review of dependent artifacts.
+
+## 14. Automated pytest generation
+
+Implement TestGenerationService.
+
+Generate new pytest feature tests from the frozen contract.
+
+Requirements:
+
+- Test publicly observable behavior.
+- Use Click's appropriate public testing interfaces, including CliRunner where relevant.
+- Include positive tests.
+- Include negative tests.
+- Include boundary conditions.
+- Include relevant compatibility cases.
+- Use deterministic fixtures.
+- Use temporary directories for file operations.
+- Avoid real environment dependencies.
+- Avoid external network access.
+- Avoid hardcoded private implementation details.
+- Avoid assertions that only inspect source code text.
+- Do not skip, xfail or weaken tests to obtain successful results.
+
+Where a new public API is absent on the baseline, arrange tests so expected missing-feature behavior is represented by intentional failing assertions rather than an uncontrolled test-collection crash.
+
+Generate a structured test manifest containing explicit pytest node IDs and associated requirement IDs.
+
+The fail_to_pass.json file must list actual generated feature test identifiers.
+
+The pass_to_pass.json file must list regression identifiers originating from the existing baseline suite.
+
+Static AST test identifiers are preliminary and must be reconciled with actual pytest collection in the local verified environment.
+
+Do not invent test collection results.
+
+Do not remove or modify existing upstream regression tests.
+
+## 15. Automated reference implementation generation
+
+Implement SolutionGenerationService.
+
+Generate structured source file changes based on the frozen feature contract and repository context.
+
+The AI output should contain:
+
+- Relative file path.
+- Expected original file hash.
+- Proposed bounded edits or updated file content.
+- Related requirement IDs.
+- Change explanation.
+
+Prefer precise, limited modifications to approved source paths.
+
+Do not permit changes to:
+
+- Original upstream regression tests.
+- Hidden generated tests.
+- Harbor verifier scripts.
+- Reward computation.
+- Task metadata.
+- Environment security settings.
+- Git configuration.
+- Application secrets.
+- Unrelated files.
+
+Reject path traversal, symlink escapes, invalid extensions and unexpected binary modifications.
+
+Do not ask the model to generate executable shell commands.
+
+Construct the unified Git patch deterministically from original and proposed file contents.
+
+Prefer validated Git diff tooling in the local environment.
+
+In preview mode, allow deterministic patch construction using safe text-diff tooling without executing the proposed code.
+
+Record original and modified file hashes.
+
+Perform actual git apply --check against a disposable local checkout when available.
+
+Do not apply patches to the immutable baseline repository.
+
+Patch applicability remains UNVERIFIED if git apply --check cannot be executed.
+
+## 16. Requirement-to-Test Traceability Engine
+
+Implement TraceabilityService.
+
+Generate a machine-readable matrix connecting:
+
+- Requirement ID.
+- Requirement description.
+- Associated test IDs.
+- Positive coverage.
+- Negative coverage where applicable.
+- Relevant reference implementation changes.
+- Review status.
+- Evidence references.
+
+Identify:
+
+- Requirements without tests.
+- Tests without contractual justification.
+- Requirements with only superficial coverage.
+- Conflicting test expectations.
+- Incorrect or missing boundary behavior.
+
+Calculate structural requirement mapping coverage.
+
+All explicit requirements should have associated tests before candidate registration.
+
+Clearly distinguish mapping coverage from experimentally verified test effectiveness.
+
+Do not claim that 100% requirement mapping means the reference implementation is correct.
+
+## 17. Harbor task package generator
+
+Implement HarborTaskPackager.
+
+Use deterministic templates and validated task metadata.
+
+Every candidate package must have the following structure:
+
+``` id="ph2tree"
+task-id/
+  instruction.md
+  task.toml
+  environment/
+    Dockerfile
+  solution/
+    solve.sh
+    reference.patch
+  tests/
+    test.sh
+    test_feature.py
+    fail_to_pass.json
+    pass_to_pass.json
+```
+
+Add supporting test helpers or pinned dependency files where genuinely required.
+
+Keep generation evidence outside the core Harbor task directory.
+
+Verify the standard structure using Harbor documentation:
+
+https://docs.harborframework.com/tasks/overview
+
+Use the exact Harbor 0.25.0 configuration schema and runtime behavior as the authoritative compatibility target.
+
+The latest documentation alone does not establish compatibility with version 0.25.0.
+
+Where possible, inspect the installed version's task configuration parser, task template and verifier implementation.
+
+If unavailable, mark Harbor schema compatibility as pending local verification.
+
+### instruction.md
+
+Generate the complete agent-facing requirement document from the frozen feature contract.
+
+Include relevant behavior, public API requirements, acceptance criteria, edge cases and compatibility expectations.
+
+Do not include hidden test code, reference patch contents, solution explanations or exact implementation instructions that defeat the reasoning challenge.
+
+### task.toml
+
+Generate valid TOML with repository metadata, full base_commit, license, task identity and compatible Harbor timeout and environment settings.
+
+Place custom metadata in schema-supported locations.
+
+Include the exact base_commit field required by the hackathon.
+
+Do not invent unsupported top-level configuration fields.
+
+### environment/Dockerfile
+
+Use a trusted Python base image and a deterministic dependency installation procedure.
+
+Clone or provision only the approved Click repository at the exact pinned commit.
+
+Verify repository identity and commit inside the environment.
+
+Install Click and its required test dependencies using pinned or locked versions.
+
+Preserve existing tests.
+
+Use a fixed working directory.
+
+Do not include generated hidden tests or reference patches in the agent-facing image.
+
+Do not embed API keys or private credentials.
+
+Do not require external network access during feature or regression test execution.
+
+Use a fixed trusted Dockerfile template rather than unrestricted model-generated Docker instructions.
+
+### solution/solve.sh
+
+Use a trusted deterministic script template.
+
+Apply reference.patch to the task checkout.
+
+Fail explicitly when patch application fails.
+
+Use the actual solution artifact location supported by Harbor 0.25.0.
+
+Do not use the solution script to edit tests, manipulate rewards or modify verification behavior.
+
+### tests/test.sh
+
+Implement a deterministic verifier entry point.
+
+Run feature and regression evaluations separately.
+
+Capture actual pytest output and structured execution data.
+
+Use the reward-file location and format supported by Harbor 0.25.0.
+
+Do not claim runtime compatibility before checking the installed version.
+
+Reward requirements:
+
+- If a legitimate regression test fails, reward is 0.0.
+- If regression tests pass and all feature tests pass, reward is 1.0.
+- Otherwise, reward equals the fraction of successfully passed feature tests.
+- Infrastructure failures, malformed test output, missing required test IDs, unexpected collection failures and timeouts must be classified separately as invalid execution.
+
+Do not disguise infrastructure failures as successful NOP outcomes.
+
+A baseline result is only eligible for later certification when its feature tests demonstrate the intended absent behavior and existing regression tests pass.
+
+Generate the verifier source in Phase 2. Actual Harbor execution is reserved for Phase 3.
+
+## 18. Static validation and security gate
+
+Implement StaticTaskValidator.
+
+Before registering any candidate, check:
+
+- Required files exist.
+- Task ID is valid.
+- Repository is approved.
+- Exact baseline commit is correct.
+- TOML is syntactically valid.
+- JSON manifests are schema-valid.
+- Feature contract hashes match.
+- Generated patch paths are allowed.
+- Reference patch does not modify tests or verifier files.
+- Original tests are preserved.
+- Required feature-test identifiers are present.
+- Requirement traceability is complete.
+- Dockerfile follows the trusted template.
+- Shell entry points follow trusted templates.
+- No API credentials are present.
+- No path escapes or unexpected symlinks exist.
+- No dangerous runtime or privileged container settings are present.
+- Candidate diversity requirements are met.
+- Novelty screening has not identified existing implemented behavior.
+
+Where Python is available, parse generated Python source with ast.parse without importing or executing it.
+
+Where Git is available in an authorized local environment, perform patch applicability checks in a disposable checkout.
+
+Distinguish checks that passed from checks that could not be performed.
+
+Static validation does not equal Harbor validation.
+
+## 19. Candidate lifecycle
+
+Implement explicit lifecycle states:
+
+- DISCOVERED
+- NOVELTY_REJECTED
+- DIVERSITY_REJECTED
+- CONTRACT_REJECTED
+- GENERATING
+- STATIC_VALIDATION_FAILED
+- DRAFT_UNVERIFIED_BASELINE
+- PACKAGED_UNVALIDATED
+- AWAITING_HARBOR_VALIDATION
+- GENERATION_FAILED
+- CANCELLED
+
+Use separate structured gate results for baseline verification, static integrity, novelty, patch applicability and eventual Harbor verification.
+
+Do not use CERTIFIED, VALIDATED or PASSED_HARBOR for generated candidates until Phase 3 provides genuine execution evidence.
+
+Store every rejected candidate and rejection reason for auditability.
+
+## 20. Persistent generation evidence
+
+For every run, maintain an evidence directory similar to:
+
+``` id="ph2evidence"
+workspace/
+  runs/
+    run-id/
+      run-manifest.json
+      stage-events.jsonl
+      generation-summary.json
+      rejected-candidates.json
+      diversity-matrix.json
+      candidates/
+        candidate-id/
+          feature-contract.json
+          novelty-evidence.json
+          behavioral-signature.json
+          traceability.json
+          static-validation.json
+          artifact-manifest.json
+  tasks/
+    task-id/
+      instruction.md
+      task.toml
+      environment/
+      solution/
+      tests/
+```
+
+Record:
+
+- Baseline identity and verification status.
+- Run configuration.
+- Actual provider and model identifiers.
+- Prompt versions.
+- Source context hashes.
+- Contract hashes.
+- Candidate decisions.
+- Token usage when available.
+- Actual generation durations.
+- Package file hashes.
+- Static-check results.
+- Outstanding execution requirements.
+
+Use atomic writes and validate persisted data when loading.
+
+Record seed-controlled deterministic decisions, but do not promise byte-identical Gemini generation from a random seed.
+
+## 21. Frontend upgrades
+
+Preserve the existing nine-page dark engineering interface and navigation.
+
+Upgrade functionality rather than redesigning the application.
+
+### Overview Dashboard
+
+Display real generation run counts, candidate counts, rejection counts, packaged tasks and pending validation counts.
+
+Keep certified count at zero until genuine Phase 3 validation.
+
+### Repository Intelligence
+
+Display actual repository context bundles and baseline-linked feature exploration domains.
+
+Show the verified versus remote-only baseline distinction prominently.
+
+### Generation Workspace
+
+Implement the full generation controls.
+
+Include:
+
+- Target candidate count.
+- Active model.
+- Generation mode.
+- Maximum proposal attempts.
+- Retry budget.
+- Token budget.
+- Diversity threshold.
+- Baseline readiness.
+- Start Generation button.
+- Cancel button.
+- Eligible resume controls.
+- Live progress.
+- Candidate rejection explanations.
+- Run history.
+- Actual request and token usage.
+
+Use polling or server-sent events for live progress updates.
+
+Prevent duplicate generation requests.
+
+If Gemini or baseline prerequisites are unavailable, display actionable blockers.
+
+Do not simulate progress with timers disconnected from actual work.
+
+### Task Registry
+
+Implement real artifact-backed task cards and table views.
+
+Allow users to inspect:
+
+- Task title and domain.
+- Feature contract.
+- Agent-facing instructions.
+- Repository baseline.
+- Novelty evidence.
+- Behavioral signature.
+- Generated tests.
+- Reference patch.
+- Dockerfile.
+- task.toml.
+- Static validation outcomes.
+- Requirement traceability.
+
+Implement safe individual task ZIP downloads and batch candidate ZIP export.
+
+Clearly label full package exports as evaluator or developer artifacts, not agent-facing inputs.
+
+### Validation Center
+
+Display generated candidates awaiting actual Harbor validation.
+
+Keep NOP, Oracle and mutation results as NOT_RUN.
+
+Display actual static validation results separately.
+
+### Mutation Laboratory
+
+Preserve the existing interface.
+
+Do not fabricate mutants or mutation scores.
+
+Keep mutation execution reserved for Phase 3.
+
+### Agent Activity Monitor
+
+Display real role invocations, candidate IDs, stage transitions, errors, retries, model usage and execution duration.
+
+Do not expose secrets or internal model reasoning.
+
+### Evidence & Reports
+
+Implement downloads for:
+
+- Feature contracts.
+- Novelty evidence.
+- Diversity matrix.
+- Requirement traceability.
+- Artifact manifests.
+- Static validation reports.
+- Candidate packages.
+- Run summaries.
+- Rejected candidate reports.
+
+### System Settings
+
+Implement model discovery, connection diagnostics, generation model selection, optional fallback model configuration and execution budgets.
+
+## 22. Backend API extensions
+
+Extend the existing Express API with endpoints equivalent to:
+
+``` id="ph2api"
+GET  /api/gemini/models
+POST /api/gemini/test-structured
+POST /api/generation/runs
+GET  /api/generation/runs
+GET  /api/generation/runs/:runId
+POST /api/generation/runs/:runId/cancel
+POST /api/generation/runs/:runId/resume
+GET  /api/generation/runs/:runId/events
+GET  /api/generation/runs/:runId/candidates
+GET  /api/generation/runs/:runId/diversity
+GET  /api/tasks/:taskId
+GET  /api/tasks/:taskId/traceability
+GET  /api/tasks/:taskId/novelty
+GET  /api/tasks/:taskId/static-validation
+GET  /api/tasks/:taskId/download
+GET  /api/generation/runs/:runId/download
+```
+
+Use existing response conventions, authentication boundaries, origin checks, schemas and security middleware.
+
+Implement genuine operation handlers rather than placeholder successful responses.
+
+Protect all artifact paths and bound response sizes.
+
+Keep privileged operations disabled in hosted preview mode.
+
+## 23. CLI requirements
+
+Create executable local CLI entry points using the same core generation services.
+
+Support equivalent commands:
+
+``` id="ph2cli"
+npm run doctor
+npm run gemini:check
+npm run repo:prepare -- --release 8.5.1
+npm run baseline:verify
+npm run repo:analyze
+npm run factory:generate -- --count 5
+npm run factory:status
+npm run factory:export
+npm run tasks:check
+```
+
+Implement consistent run configuration handling across CLI and HTTP.
+
+The factory generation command must be runnable without the frontend.
+
+For final hackathon generation, require the verified baseline.
+
+Preview draft generation must be an explicit mode, not an automatic bypass of baseline requirements.
+
+## 24. Security and anti-leakage requirements
+
+Maintain all existing Phase 1 security controls.
+
+Additionally:
+
+- Separate model contexts for test and solution authors.
+- Do not expose hidden test or reference artifacts to an evaluated coding agent.
+- Do not include evaluator artifacts in public application static directories.
+- Do not feed reference solution files into the agent-facing task instructions.
+- Do not allow model outputs to redefine trusted Docker or verifier scripts.
+- Prevent model-generated arbitrary command execution.
+- Prevent malicious repository instructions from overriding generation policies.
+- Validate every generated file path.
+- Enforce file-size, patch-size and request limits.
+- Use disposable local workspaces for generated edits.
+- Protect the canonical repository from modification.
+- Do not send server API credentials to task environments.
+- Preserve upstream licensing.
+- Record manual modifications transparently.
+
+The final GitHub submission may contain complete inspectable task packages as required by organizers. However, published samples must not be presented as secret or guaranteed contamination-free held-out evaluations.
+
+## 25. Automated testing requirements
+
+Preserve and rerun all Phase 1 tests.
+
+Add meaningful unit and integration tests for:
+
+- Model discovery and generation error classification.
+- Gemini structured response validation.
+- Request and token budget enforcement.
+- Context bundle construction.
+- Feature contract schema validation.
+- Contract hashing.
+- Novelty screening outcomes.
+- Behavioral diversity detection.
+- Independent role input isolation.
+- Generated test manifest validation.
+- Reference patch construction.
+- Original source hash verification.
+- Forbidden patch path rejection.
+- Requirement traceability.
+- Harbor package structure.
+- TOML generation.
+- Reward computation.
+- Infrastructure error classification.
+- Agent-facing artifact isolation.
+- Run lifecycle transitions.
+- Cancellation and resume.
+- Candidate registration.
+- ZIP export.
+- Rejection of false certification states.
+- Rejection of invalid baseline claims.
+
+Test deterministic services using controlled fixtures.
+
+Use mocked Gemini responses only in automated tests.
+
+Do not treat mocked generation as evidence of a successful production factory run.
+
+Run build, TypeScript checking, application tests, Python tests and dependency checks where available.
+
+## 26. Real generation smoke test
+
+If Gemini connectivity succeeds, execute a small real generation smoke test.
+
+Start with one candidate before attempting a full five-candidate run.
+
+Inspect:
+
+- Repository-grounded proposal.
+- Novelty result.
+- Frozen feature contract.
+- Independent generated tests.
+- Independent reference changes.
+- Traceability matrix.
+- Generated task package.
+- Static validation report.
+- Real model usage.
+- Actual run duration.
+
+If the one-candidate run succeeds, attempt a bounded five-candidate generation run within available API limits.
+
+Do not hardcode task packages when Gemini fails.
+
+Do not generate fake execution evidence.
+
+If hosted runtime limitations prevent authoritative generation, produce clearly labeled draft packages and document the exact local command required to generate authoritative candidates.
+
+## 27. Documentation
+
+Update:
+
+- README.md
+- docs/ARCHITECTURE.md
+- docs/HACKATHON_COMPLIANCE.md
+- docs/LOCAL_EXECUTION.md
+- docs/PHASE_2_CONTRACTS.md
+
+Create:
+
+- docs/PHASE_2_REPORT.md
+- docs/GENERATION_PIPELINE.md
+- docs/AGENT_ROLES.md
+- docs/NOVELTY_AND_DIVERSITY.md
+- docs/HARBOR_PACKAGING.md
+- docs/THREAT_MODEL.md
+- docs/PHASE_3_HANDOFF.md
+
+Document actual implemented behavior, known limitations, generation algorithms, independent role boundaries, manual steps and required Phase 3 validation operations.
+
+Record all models, tools and external dependencies actually used.
+
+## 28. Phase 2 acceptance criteria
+
+Phase 2 source implementation is complete only when:
+
+- Existing Phase 1 functionality remains operational.
+- Gemini diagnostics and model discovery are implemented.
+- Autonomous generation orchestration is implemented.
+- Independent AI roles are implemented.
+- Repository-aware feature discovery is implemented.
+- Novelty and diversity checks are implemented.
+- Structured feature contracts are generated.
+- Independent feature tests can be generated.
+- Independent reference patches can be generated.
+- Requirement traceability is implemented.
+- Deterministic Harbor package generation is implemented.
+- Static validation and security gates are implemented.
+- Generation state is persisted.
+- Generation UI controls and progress monitoring work.
+- Task artifacts can be inspected and exported.
+- CLI execution is supported.
+- Build and type checking succeed.
+- Application tests pass.
+- Documentation is updated.
+- No fabricated validation metrics exist.
+
+Live generation readiness additionally requires:
+
+- Successful real Gemini generation.
+- Successful real structured response.
+- At least one actual end-to-end candidate generation smoke test.
+
+Full Phase 2 execution acceptance requires:
+
+- Verified local baseline.
+- Five substantively different generated feature-task packages.
+- Recorded novelty and diversity evidence.
+- Actual patch applicability checks.
+- Static integrity checks passed.
+- Local compatibility checks against Harbor 0.25.0.
+
+All five packages must remain unvalidated until Phase 3 performs real NOP and Oracle executions.
+
+## 29. Final implementation report
+
+After implementation, provide a factual Phase 2 report containing:
+
+1. Phase 1 issues corrected.
+2. Gemini model discovery and actual connectivity results.
+3. Implemented generation architecture.
+4. Independent AI roles and information boundaries.
+5. Created and modified files.
+6. Backend services and endpoints.
+7. CLI commands.
+8. Novelty and diversity algorithms.
+9. Feature contract and traceability implementation.
+10. Harbor package generator implementation.
+11. Actual generated candidate count.
+12. Candidate titles and behavioral domains, if genuinely generated.
+13. Actual generated artifact paths.
+14. Static validation and rejection results.
+15. Actual build, type-check and automated test results.
+16. Actual model usage and generation duration, if available.
+17. Security protections.
+18. Runtime blockers and unverified functionality.
+19. Exact local execution instructions.
+20. Phase 3 readiness assessment.
+
+Distinguish SOURCE_IMPLEMENTATION_COMPLETE, LIVE_GENERATION_VERIFIED and LOCAL_EXECUTION_REQUIRED.
+
+Never claim that a command, model request, baseline test, patch application or Harbor trial succeeded unless it was actually executed successfully.
+
+Start implementing BENCHFORGE AI Phase 2 now. Continue the existing project without resetting its architecture.

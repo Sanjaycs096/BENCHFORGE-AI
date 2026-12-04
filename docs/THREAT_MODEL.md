@@ -1,0 +1,23 @@
+# BENCHFORGE AI — Security & Anti-Leakage Threat Model (Phases 1–4)
+
+BENCHFORGE AI isolates trusted infrastructure, untrusted upstream repository text, AI-generated code/tests, agent-facing benchmark artifacts, host validation controls, and portable workspace/submission bundles.
+
+## 1. Comprehensive Threat Matrix
+
+| Threat Vector | Mitigation Implemented in Code | Location |
+| :--- | :--- | :--- |
+| **Evaluator / Solution Leakage to Agent** | Role C (`IndependentTestAuthor`) never receives `SolutionProposal` or patch hunks; Role D (`IndependentSolutionAuthor`) never receives `test_feature.py` or `fail_to_pass.json`; `instruction.md` & `Dockerfile` audited by `AGENT_ARTIFACT_ISOLATION`. Batch/task ZIP downloads carry `X-Artifact-Audience: EVALUATOR_OR_DEVELOPER_NOT_AGENT_INPUT`. | `AiRolesService.ts`, `StaticTaskValidator.ts`, `api.ts` |
+| **Prompt Injection via Repository Code/Docs** | Upstream snippets, docstrings, and `CHANGES.rst` text passed to Gemini roles are wrapped inside `<untrusted_repo_data>...</untrusted_repo_data>` tags with system directives treating them as passive data. | `AiRolesService.ts`, `NoveltyGuard.ts` |
+| **Arbitrary Code Execution in Hosted Preview** | `HOSTED_PREVIEW` blocks Git clone, `pytest`, Docker builds, `solve.sh`, and `test.sh`. Host Python analysis (`analyze_repository.py`) and mutant construction (`mutate_python.py`) use pure `ast.parse`/`ast.unparse` without `exec`, `eval`, or `import`. | `EnvironmentDetector.ts`, `MutationEngine.ts`, `scripts/mutate_python.py` |
+| **Container Escape / Network Exfiltration During Trials** | Harbor `environment/Dockerfile` and `tests/test.sh` come strictly from immutable server-side templates (`--no-build-isolation --no-deps -e .`, pinned `flit_core` and `pytest`); containerized mutation runs enforce `--network=none` and explicit timeouts. | `HarborTaskPackager.ts`, `MutationEngine.ts` |
+| **JUnit / `reward.txt` Tampering or Misclassification** | `DeterministicRewardEngine` parses raw `feature_junit.xml` & `regression_junit.xml`, detects duplicate node IDs and exit-code `2`/`3`/`4` collection errors (`INFRA_ERROR`), and flags mismatches against `reward.txt`. | `DeterministicRewardEngine.ts` |
+| **Baseline Mutation & Regression Sabotage** | `RepositoryManager.verifyLocalBaseline()` verifies clean `git status --porcelain` and matching upstream test file hashes before/after `pytest`; `RegressionIntegrityService` confirms unchanged upstream test hashes during trials. | `RepositoryManager.ts`, `RegressionIntegrityService.ts` |
+| **Malicious Patch Targets / Test Tampering** | `isAllowedPatchSourcePath()` restricts edits strictly to `src/click/*.py` and rejects traversal, symlinks, and edits to `tests/`, `solution/`, `environment/`, `.git/`, `task.toml`, or `.env*`. | `SolutionGenerationService.ts`, `StaticTaskValidator.ts` |
+| **Zip-Slip, Zip Bombs & Untrusted Snapshot Restores** | `parseZipBuffer()` rejects `..` paths, leading `/`, null bytes, and symlinks (`mode >> 12 == 0o12`). `WorkspaceSnapshotService` restricts restore paths strictly to `config/`, `analysis/`, `runs/`, `tasks/`, `evidence/`, rejects `.env*`/`*.tmp`, checks `manifestSha256` + every file's `sha256` & byte length before writing, and blocks overwriting non-empty state (`409 SNAPSHOT_OVERWRITE_DENIED`) without explicit confirmation. | `ZipExporter.ts`, `WorkspaceSnapshotService.ts`, `EvidenceImportService.ts` |
+| **Post-Certification / Export Artifact Tampering** | `QualityPassportService` signs canonical JSON + live hashes of all 9 Harbor package files (`STALE` on mutation). `SubmissionExporter` records every exported path digest in `checksums.sha256` (`sha256sum -c checksums.sha256`). | `QualityPassportService.ts`, `SubmissionExporter.ts` |
+| **API Key, Placeholder & Credential Exposure** | `isConfiguredSecretValue()` rejects template placeholders (`MY_*`, `YOUR_*`, `REPLACE_*`, `CHANGEME*`, `<...>`). Real credentials stay server-side only, pass through `redactSecrets()` in logs/errors, never enter workspace snapshots, and abort submission export if found by `scanRepositoryForSecrets()`. | `FactoryConfigService.ts`, `ReleaseReadinessService.ts`, `SubmissionExporter.ts` |
+| **Cross-Origin Mutation & Shell Injection** | Zero shell interpolation (`execFile` with explicit trusted binaries and argument arrays). State-changing routes enforce `Origin`; local repo routes enforce loopback + `!HOSTED_PREVIEW`. | `src/server/middleware/security.ts` |
+
+## 2. Benchmark Contamination Notice
+
+Generated task packages exported locally for review or hackathon judging are inspectable deliverables and must not be circulated as hidden held-out test benchmarks.

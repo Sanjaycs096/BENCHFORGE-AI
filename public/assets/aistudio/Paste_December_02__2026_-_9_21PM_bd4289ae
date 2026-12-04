@@ -1,0 +1,988 @@
+# BENCHFORGE AI — PHASE 4: PRODUCTION HARDENING, RELEASE READINESS & FINAL HANDOFF
+
+## 1. Role and final objective
+
+Act as a principal software architect, senior full-stack engineer, AI systems engineer, software quality assurance specialist, DevSecOps engineer and technical release manager.
+
+Complete the final implementation phase of BENCHFORGE AI for the Innodata AI Hackathon.
+
+Project name: BENCHFORGE AI.
+
+Full title: Autonomous Quality-Gated Feature Task Factory for Reliable AI Coding Evaluation.
+
+Tagline: Don't just benchmark AI. Benchmark the benchmark.
+
+Preserve all existing Phase 1, Phase 2 and Phase 3 source code, services, application pages, architecture, visual identity and valid artifacts.
+
+Do not rebuild the project.
+
+Do not introduce unnecessary features, additional frameworks or unrelated integrations.
+
+The objective of Phase 4 is to transform the existing implementation into a reliable, portable, secure, reproducible and submission-ready application with a complete local execution workflow.
+
+Implement actual code and fix actual issues. Do not return only a plan.
+
+## 2. Current factual project status
+
+The previous Phase 3 report established:
+
+- Vanilla TypeScript and Vite frontend.
+- Node.js, Express and TypeScript backend.
+- Nine interconnected application pages.
+- Repository intelligence and Python AST analysis.
+- Gemini-powered autonomous task-generation architecture.
+- Independent AI generation roles.
+- Novelty and behavioral diversity checks.
+- Harbor task package generation.
+- Harbor validation orchestration.
+- Deterministic reward calculation.
+- Regression integrity protection.
+- AST-based mutation construction.
+- Bounded automated repair.
+- Alternative implementation evaluation.
+- Reproducibility service.
+- Task Quality Index.
+- Quality Passport generation.
+- Collection validation.
+- Evidence import and export.
+- Twelve Vitest files with 42 passing tests.
+- Three passing Python tests.
+- Successful production build.
+- Successful TypeScript compilation.
+
+However:
+
+- Registered tasks: 0.
+- Persisted generation runs: 0.
+- Certified tasks: 0 out of 5.
+- Baseline status: UNINITIALIZED.
+- Gemini credentials: NOT SET.
+- Docker: unavailable in hosted preview.
+- Harbor: unavailable in hosted preview.
+- pytest: unavailable in hosted preview.
+- Hosted Python version: 3.11.2.
+- No actual Harbor NOP or Oracle trials have been executed.
+- No live mutation execution evidence exists.
+- No real task certification passports exist.
+
+Existing completion classifications:
+
+SOURCE_IMPLEMENTATION_COMPLETE
+
+LOCAL_EXECUTION_REQUIRED
+
+Do not change these classifications without actual new evidence.
+
+## 3. Final hackathon requirements
+
+Challenge: Coding Task Factory.
+
+Approved repository:
+
+https://github.com/pallets/click
+
+Selected release: 8.5.1.
+
+Selected baseline commit:
+
+cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+
+License: BSD-3-Clause.
+
+Evaluation framework: Harbor 0.25.0.
+
+Reconfirm that the selected release resolves to the selected commit.
+
+Never silently change the repository or baseline commit.
+
+The final submission must contain five substantively different feature-development tasks automatically generated from the same genuine verified repository baseline.
+
+Mandatory requirements:
+
+- New feature development or intentional behavior changes only.
+- No bug-repair tasks.
+- No deliberately broken starting repositories.
+- No features already implemented upstream.
+- Full 40-character baseline commit in task metadata.
+- Existing regression tests preserved.
+- Standard Harbor task package structure.
+- Genuine Docker execution.
+- NOP reward 0.0 with existing regression tests passing.
+- Oracle reward 1.0 with required tests passing.
+- Inspectable task packages.
+- Runnable source code.
+- Reproducible execution instructions.
+- Actual validation evidence.
+- Technical documentation.
+- End-to-end walkthrough demonstration.
+
+Maintain the distinction between official hackathon requirements and BENCHFORGE AI's supplementary internal quality policies.
+
+Mutation testing is strongly recommended by the organizers. Mutation score thresholds, quality index thresholds, alternative implementation checks and repeated validation counts are project-defined policies.
+
+Do not present them as official judging requirements.
+
+Do not use React, Next.js, Flask, Django, FastAPI, Java or Kotlin.
+
+## 4. Phase 4 feature freeze
+
+The core feature set is frozen.
+
+Do not add:
+
+- Authentication systems.
+- External databases.
+- Payment systems.
+- Multi-repository submission support.
+- Unnecessary model integrations.
+- Social features.
+- Unrelated dashboard pages.
+- Simulated benchmark leaderboards.
+- Decorative features that consume time without improving execution reliability.
+
+Only introduce functionality necessary for correctness, security, portability, reproducibility and submission readiness.
+
+## 5. Full source-code audit
+
+Inspect the complete existing application.
+
+Review all core services, frontend pages, API routes, CLI scripts, data schemas, trusted templates and Python helpers.
+
+Identify and correct:
+
+- Incomplete implementations.
+- Incorrect imports.
+- Broken service integrations.
+- Unhandled promises.
+- Invalid state transitions.
+- Race conditions.
+- Concurrent workspace modification.
+- Missing error handling.
+- Unsafe filesystem operations.
+- Stale cache behavior.
+- Incorrect result parsing.
+- Inconsistent lifecycle statuses.
+- Missing package dependencies.
+- Broken CLI commands.
+- Incorrect documentation.
+- Placeholder production functionality.
+- Hardcoded successful results.
+
+Search for TODO, FIXME, mock, dummy, placeholder, simulated, hardcoded and similar indicators.
+
+Do not remove legitimate automated test fixtures.
+
+Distinguish test-only mocks from production code.
+
+Produce an audit report documenting identified defects, corrections and unresolved limitations.
+
+## 6. Resolve workspace persistence
+
+The previous Phase 2 generation run disappeared from the hosted workspace.
+
+Inspect the current persistence implementation.
+
+Ensure that locally:
+
+- Generation runs survive process restarts.
+- Task packages survive application restarts.
+- Validation records survive process restarts.
+- Configuration is persisted atomically.
+- Run checkpoints can be resumed.
+- Stale runs are classified correctly.
+- Completed candidates are not regenerated unnecessarily.
+- Interrupted artifact writes cannot become valid task packages.
+
+Store the workspace in a configurable persistent directory.
+
+Never rely on AI Studio's temporary filesystem as the sole storage location for submission evidence.
+
+Implement a workspace snapshot and restore mechanism if equivalent functionality does not already exist.
+
+Include:
+
+- Snapshot manifest.
+- Schema version.
+- Repository identity.
+- Artifact hashes.
+- Generation runs.
+- Task packages.
+- Validation records.
+- Quality passports.
+- Evidence references.
+
+Exclude secrets, environment credential files and unnecessary Git internals.
+
+Validate archive size, paths and hashes during restore.
+
+Do not allow imported snapshots to overwrite existing data without explicit authorization.
+
+## 7. Secure Gemini configuration and model discovery
+
+Ensure the existing Gemini integration is ready for local execution.
+
+Requirements:
+
+- Read GEMINI_API_KEY from server-side environment variables.
+- Read GEMINI_MODEL from validated configuration.
+- Confirm actual available models using the installed SDK.
+- Verify real text generation.
+- Verify structured JSON generation.
+- Enforce request and token budgets.
+- Classify authentication, quota, unavailable model, timeout and malformed response errors.
+- Handle transient errors with bounded retries.
+- Preserve actual model identifiers in generation provenance.
+
+Do not assume that gemini-3.1-flash-lite, gemini-4-hydrogen or any other identifier is available to the configured account.
+
+Select only a model that supports the required operations and passes a real generation check.
+
+Do not invent successful AI responses.
+
+Do not provide fallback hardcoded feature packages when Gemini is unavailable.
+
+If hosted credentials are unavailable, return an explicit configuration blocker and continue all independently implementable release-hardening work.
+
+## 8. Complete local installation workflow
+
+Make the project portable outside Google AI Studio.
+
+Support a documented Linux environment and Windows through WSL2 with Docker integration where applicable.
+
+Document prerequisites:
+
+- Compatible Node.js version.
+- npm.
+- Git.
+- Python 3.12 or newer.
+- Python virtual environment.
+- Docker Engine or Docker Desktop.
+- Running Docker daemon.
+- Harbor 0.25.0.
+- Valid Gemini API key.
+- Sufficient disk space and memory.
+
+Maintain a lockfile suitable for reproducible dependency installation.
+
+Ensure a clean project export contains all source files, scripts, configuration templates, schemas, trusted Docker and Harbor templates, documentation and required dependency manifests.
+
+Do not include node_modules, virtual environments, API keys or unrelated temporary data in the release archive.
+
+Create setup instructions that begin from a freshly extracted ZIP or fresh Git clone.
+
+Use npm ci when a consistent package-lock.json exists.
+
+If the existing project does not have a valid npm lockfile, generate and verify the appropriate lockfile before documenting npm ci.
+
+Use a dedicated Python virtual environment for Harbor and local testing tools.
+
+Resolve Click's actual development test dependencies from the selected release's repository configuration and documentation.
+
+Do not assume installing Click and pytest alone is sufficient to run its full existing test suite.
+
+Ensure Python subprocesses and Harbor commands resolve to the configured virtual environment when it is activated.
+
+## 9. Baseline integrity hardening
+
+Ensure the authoritative local baseline workflow:
+
+1. Acquires the approved repository.
+2. Resolves the selected release.
+3. Verifies the full commit hash.
+4. Creates a detached HEAD checkout.
+5. Confirms a clean working tree.
+6. Installs actual required development dependencies.
+7. Collects existing pytest test identifiers.
+8. Executes the existing suite.
+9. Records test outcomes, duration and logs.
+10. Records original source and regression hashes.
+11. Confirms repository integrity after testing.
+
+Do not mark the baseline VERIFIED if existing tests fail, required dependencies are missing or actual results are unavailable.
+
+Document platform-specific upstream skips separately from newly introduced skips.
+
+Do not modify original upstream regression tests.
+
+Maintain an immutable baseline checkout.
+
+## 10. Unified local factory execution command
+
+Provide one reliable high-level local workflow using the existing service container and orchestration modules.
+
+Create a command equivalent to:
+
+```bash
+npm run pipeline:full -- --count 5
+```
+
+This command must orchestrate:
+
+- Environment preflight.
+- Gemini connection verification.
+- Repository baseline preparation.
+- Baseline verification.
+- Repository analysis.
+- Generation of the required number of distinct candidates.
+- Static package checks.
+- Actual patch applicability checks.
+- Harbor compatibility verification.
+- NOP execution.
+- Oracle execution.
+- Regression integrity checks.
+- Mutation and repeatability checks according to configured policy.
+- Bounded repair or replacement.
+- Quality assessment.
+- Passport generation for eligible tasks.
+- Final collection verification.
+- Submission artifact export.
+
+Reuse existing valid artifacts and checkpoints.
+
+Do not repeat expensive operations unnecessarily.
+
+Provide a documented resume mechanism equivalent to:
+
+```bash
+npm run pipeline:full -- --count 5 --resume
+```
+
+Verify that these arguments are actually implemented before advertising them.
+
+Use bounded candidate generation, repair, API usage and execution budgets.
+
+Report incomplete collection status and return a meaningful nonzero exit code when required tasks cannot be produced.
+
+Support separate step-by-step commands for debugging.
+
+Do not conceal failures inside a successful process exit code.
+
+## 11. Prioritize official acceptance before supplementary quality checks
+
+The final factory must prioritize producing five genuine, distinct and officially valid Harbor tasks.
+
+For each task, first establish:
+
+- Verified baseline.
+- Feature novelty screening.
+- Substantive task diversity.
+- Valid package structure.
+- Applicable reference patch.
+- Actual NOP reward 0.0.
+- Actual Oracle reward 1.0.
+- Passing required regressions.
+- Valid structured execution evidence.
+
+Only after these conditions are established, perform the supplementary quality checks:
+
+- Requirement-to-test traceability assessment.
+- Mutation execution.
+- Repeated validation.
+- Alternative implementation evaluation when resources permit.
+- Quality index calculation.
+- Internal certification.
+
+Maintain separate classifications:
+
+- GENERATED_UNVALIDATED
+- HARBOR_VALIDATED
+- QUALITY_ASSESSED
+- INTERNALLY_CERTIFIED
+- REJECTED
+- INCOMPLETE
+
+Map these classifications consistently to the existing lifecycle schema without introducing conflicting state fields.
+
+A task that satisfies official Harbor validation but has incomplete supplementary checks must not be falsely marked internally certified.
+
+Likewise, a high quality index must never override a failed mandatory validation.
+
+Do not lower quality thresholds silently to obtain a passing collection.
+
+Record any explicit policy changes and their rationale.
+
+## 12. Harbor integration final review
+
+Inspect the HarborCompatibilityService, HarborRunner, Dockerfile templates, solve.sh templates and tests/test.sh templates.
+
+Verify compatibility with the exact installed Harbor 0.25.0 release when local execution is available.
+
+The final task packages must have the required structure:
+
+```text
+task-id/
+  instruction.md
+  task.toml
+  environment/
+    Dockerfile
+  solution/
+    solve.sh
+    reference.patch
+  tests/
+    test.sh
+    test_feature.py
+    fail_to_pass.json
+    pass_to_pass.json
+```
+
+Review:
+
+- Actual task metadata schema.
+- Exact baseline commit handling.
+- Docker build reproducibility.
+- Dependency installation.
+- Agent and verifier file locations.
+- Executable script permissions and line endings.
+- Reference patch application.
+- Feature test identities.
+- Regression test identities.
+- Reward file path and format.
+- Result parsing.
+- Process exit codes.
+- Timeout handling.
+- Artifact freshness.
+- Container cleanup.
+- Network restrictions during test execution.
+
+Ensure dependencies and repository source are available before network-restricted test execution begins.
+
+Do not accidentally disable necessary image-build dependency retrieval.
+
+A zero reward caused by an infrastructure crash must never count as a valid NOP result.
+
+Use the official validation commands from the participant guide and confirm their exact flags against the installed version:
+
+```bash
+harbor run -p <task_dir> -a nop -k 1 \
+  -o <out_dir> --no-delete -y
+
+harbor run -p <task_dir> -a oracle -k 1 \
+  -o <out_dir> --no-delete -y
+```
+
+Capture original structured trial results and corresponding verifier evidence.
+
+When Harbor is not installed, clearly mark compatibility as pending runtime verification.
+
+## 13. Final quality and passport review
+
+Review the existing:
+
+- RegressionIntegrityService.
+- MutationEngine.
+- RepairOrchestrator.
+- ReproducibilityService.
+- QualityEvaluationService.
+- QualityPassportService.
+- CollectionValidator.
+
+Ensure mutation construction is restricted to valid reference implementation changes.
+
+Do not count invalid mutants, syntax errors or infrastructure crashes as killed mutants.
+
+Do not automatically classify surviving mutants as equivalent.
+
+Preserve original feature contracts and artifact versions when performing repair.
+
+Invalidate previous execution results when relevant artifacts change.
+
+Calculate all quality metrics from actual evidence.
+
+When data is missing, report NOT_EVALUABLE or INCOMPLETE.
+
+Use SHA-256 terminology accurately.
+
+Passport hashing provides integrity checking, not digital signing or independent third-party certification.
+
+Ensure imported evidence is explicitly labeled as imported. Hash matching and schema validation alone do not establish that an external trial was genuinely executed.
+
+Include original raw results and logs to support reproducibility and inspection.
+
+## 14. Final application UI/UX hardening
+
+Preserve the existing nine-page engineering interface.
+
+Perform a complete functionality and usability review.
+
+Check:
+
+- Sidebar and navigation.
+- Responsive desktop and mobile layouts.
+- Breadcrumbs.
+- Page reload behavior.
+- Loading states.
+- Empty states.
+- Error states.
+- Network failure handling.
+- Button disabled states.
+- Keyboard navigation.
+- Accessible contrast.
+- Long commit hash display.
+- Code and patch viewers.
+- Search and filtering.
+- Export controls.
+- Configuration forms.
+- Progress monitoring.
+- Validation status display.
+
+Fix broken, inactive or misleading controls.
+
+Remove dead navigation links.
+
+All dashboard metrics must derive from real persisted state.
+
+Do not show fake generated tasks, fake validation runs or example quality passports as actual results.
+
+### Add a release-readiness panel to the existing Overview Dashboard
+
+Do not create a new page unless necessary.
+
+Display:
+
+- Source implementation readiness.
+- Gemini connectivity.
+- Baseline verification.
+- Docker readiness.
+- Harbor compatibility.
+- Generated task count.
+- Harbor-validated task count.
+- Internally certified task count.
+- Required task count.
+- Evidence completeness.
+- Submission collection status.
+- Outstanding blockers.
+- Relevant local remediation commands.
+
+Use clear statuses:
+
+READY, PENDING, BLOCKED, FAILED, NOT_RUN, INCOMPLETE.
+
+Do not display the project as submission-ready until official acceptance requirements are satisfied.
+
+### Evidence & Reports page
+
+Ensure genuine available artifacts can be exported.
+
+Display the difference between:
+
+- Application diagnostic evidence.
+- Generation evidence.
+- Actual Harbor validation evidence.
+- Mutation evidence.
+- Internal quality certification evidence.
+- Final submission collection.
+
+The six previously exported diagnostic JSON artifacts must not be presented as completed benchmark validation evidence.
+
+## 15. Release security audit
+
+Perform a final source and dependency security review.
+
+Verify:
+
+- Server-side API secret handling.
+- Secret redaction.
+- Git ignore configuration.
+- Repository URL allowlisting.
+- Commit validation.
+- Path traversal protection.
+- Symlink confinement.
+- ZIP slip protection.
+- ZIP bomb limits.
+- Request validation.
+- Origin guards.
+- Bounded subprocess execution.
+- Execution timeout enforcement.
+- Hosted-preview restrictions.
+- Local privileged execution authorization.
+- Hidden test and solution isolation.
+- Immutable baseline protection.
+- Container resource limitations.
+- Network isolation during tests.
+- No host Docker socket inside generated containers.
+- No mounted secret directories.
+- No arbitrary model-controlled shell execution.
+
+Bind privileged local services to loopback by default.
+
+Do not recommend public deployment of privileged local execution endpoints.
+
+Scan release files for secrets before export.
+
+Run the supported dependency audit and report actual findings.
+
+Do not claim that zero known dependency vulnerabilities proves complete application security.
+
+Document remaining trust and isolation limitations.
+
+## 16. End-to-end integration testing
+
+Preserve all existing Phase 1, Phase 2 and Phase 3 tests.
+
+Add focused regression tests for:
+
+- Full pipeline orchestration.
+- Resume behavior.
+- Workspace snapshot and restoration.
+- Release-readiness status.
+- Missing Gemini configuration.
+- Missing Docker and Harbor.
+- Incomplete task collections.
+- Invalid validation evidence.
+- Stale quality passports.
+- Safe submission archive construction.
+- Rejection of fake production metrics.
+- CLI error exit codes.
+- Budget exhaustion.
+- Interrupted execution recovery.
+- Separation of mandatory validation and supplementary quality policies.
+
+Use test fixtures only inside controlled test environments.
+
+Test a complete deterministic orchestration flow with mocked external services, but label the result as an integration test of application logic.
+
+Never export these fixture artifacts as real benchmark samples.
+
+Execute actual supported verification commands:
+
+```bash
+npm run build
+npm run lint
+npm test
+python3 -m unittest discover -s tests -v
+npm run doctor
+npm run harbor:check
+npm run collection:check
+```
+
+Correct commands to match the actual package.json and platform.
+
+Record real exit codes, test counts and durations.
+
+If a command cannot be executed in hosted preview, report it as unverified.
+
+## 17. Submission artifact exporter
+
+Implement or complete a SubmissionExporter.
+
+Use a structured output directory comparable to:
+
+```text
+submission/
+  README.md
+  SUBMISSION_MANIFEST.json
+  tasks/
+    task-001/
+    task-002/
+    task-003/
+    task-004/
+    task-005/
+  evidence/
+    baseline/
+    generation/
+    harbor/
+    regression/
+    mutation/
+    reproducibility/
+    quality-passports/
+  reports/
+    validation-matrix.csv
+    collection-summary.json
+    technical-summary.md
+  checksums.sha256
+```
+
+Task IDs should reflect actual generated tasks rather than fabricated examples.
+
+Include:
+
+- Five real task packages when available.
+- Approved repository details.
+- Exact commit.
+- Generation provenance.
+- Actual model identifiers.
+- Feature contracts.
+- Novelty evidence.
+- Behavioral diversity evidence.
+- Requirement traceability.
+- Raw Harbor results.
+- Original verifier logs.
+- Mutation reports when executed.
+- Quality passports when issued.
+- Known limitations.
+- Artifact checksums.
+- Manual corrections log.
+
+Produce separate exports for:
+
+1. Source release package.
+2. Incomplete diagnostic package.
+3. Officially validated task collection.
+4. Internally certified task collection, when all supplementary gates pass.
+
+Do not produce an archive labeled as a complete validated submission when fewer than five tasks meet official requirements.
+
+If no tasks exist, export only the source and diagnostic artifacts with an explicit incomplete status.
+
+## 18. Submission readiness command
+
+Create a command equivalent to:
+
+```bash
+npm run submission:check
+```
+
+Verify:
+
+- Source build.
+- Required documentation.
+- Dependency lockfile.
+- Repository baseline.
+- Exactly five selected eligible tasks.
+- Same repository and baseline commit.
+- Feature-development-only task scope.
+- Diversity.
+- Harbor package structure.
+- Actual NOP and Oracle evidence.
+- Regression outcomes.
+- Artifact consistency.
+- Secret scanning.
+- Submission manifest.
+- Sample output accessibility.
+
+Report supplementary quality certification separately.
+
+Create a command equivalent to:
+
+```bash
+npm run submission:export
+```
+
+Export only the artifact classification justified by available evidence.
+
+Document actual archive paths and content.
+
+## 19. Final README and GitHub preparation
+
+Update README.md to professional open-source project standards.
+
+Include:
+
+- BENCHFORGE AI project branding.
+- Problem statement.
+- Proposed solution.
+- Innovation and USP.
+- System architecture.
+- Feature list.
+- Technology stack.
+- Hackathon compliance matrix.
+- Installation prerequisites.
+- Google AI Studio development setup.
+- Local execution setup.
+- Gemini configuration.
+- Exact repository baseline.
+- Full pipeline execution.
+- Individual CLI commands.
+- Generated task structure.
+- Harbor validation process.
+- Mutation testing methodology.
+- Quality Passport format.
+- Evidence export instructions.
+- Testing instructions.
+- Security considerations.
+- Known limitations.
+- Current factual project status.
+- Licensing and upstream attribution.
+
+Use Mermaid diagrams or existing project documentation assets where appropriate.
+
+Do not include invented screenshots, fake task counts, fabricated benchmark results or false validation badges.
+
+Do not invent a GitHub repository URL.
+
+Do not automatically publish, deploy or push the repository.
+
+Prepare the project so the owner can manually create and push the public GitHub repository.
+
+Verify that the final repository will include actual sample task packages and evidence once generated, even if general runtime directories are ignored by Git.
+
+Avoid accidentally excluding submission samples through broad .gitignore rules.
+
+## 20. Technical documentation finalization
+
+Review and update all Phase 1, Phase 2 and Phase 3 documentation.
+
+Create:
+
+- docs/PHASE_4_REPORT.md
+- docs/RELEASE_CHECKLIST.md
+- docs/QUICK_START.md
+- docs/SUBMISSION_GUIDE.md
+- docs/DEMO_GUIDE.md
+- docs/TROUBLESHOOTING.md
+- docs/FINAL_EXECUTION_REPORT.md
+
+The final execution report must contain actual results or explicit pending fields.
+
+Document:
+
+- Architecture decisions.
+- Core assumptions.
+- Reused components.
+- Actual models and tools used.
+- Feature generation strategy.
+- Task variation strategy.
+- Test generation and independence.
+- Known failure cases.
+- Actual manual fixes.
+- Security limitations.
+- Reproducibility procedure.
+- Validation outcomes.
+- Remaining implementation or runtime blockers.
+
+Use accurate technical language.
+
+## 21. Presentation and demonstration preparation
+
+Prepare factual presentation material for the official 11-slide Innodata template.
+
+Generate a Markdown presentation content outline containing:
+
+1. Team details and project title.
+2. Brief about the idea.
+3. Opportunity, existing approaches and USP.
+4. Solution features.
+5. Process flow.
+6. Application interface and wireframes.
+7. System architecture.
+8. Implemented technology stack.
+9. Actual implementation cost where available.
+10. Generated tasks, validation evidence and deliverables.
+11. Closing slide.
+
+Use placeholders clearly marked PENDING_ACTUAL_RESULTS for unavailable benchmark evidence.
+
+Do not generate a final presentation claiming five successful tasks while the workspace contains zero tasks.
+
+Create a proposed demo walkthrough showing:
+
+- Project overview.
+- Repository intelligence.
+- Gemini connectivity.
+- Autonomous task generation.
+- Generated feature contract.
+- Independent tests and reference patch.
+- Harbor package structure.
+- Actual NOP and Oracle results.
+- Mutation results.
+- Quality Passport.
+- Final artifact export.
+
+Explain which portions cannot be demonstrated until local execution succeeds.
+
+The final presentation and recording will be prepared after actual execution evidence is available.
+
+## 22. Final acceptance criteria
+
+Phase 4 source implementation is complete only when:
+
+- Existing functionality remains operational.
+- All identified critical source defects are corrected.
+- Local setup is documented and portable.
+- Dependency installation is reproducible.
+- Gemini model selection is validated.
+- Full pipeline command exists.
+- Pipeline resume is supported.
+- Workspace persistence is reliable.
+- Release-readiness dashboard is functional.
+- Submission checks and exports are implemented.
+- Security protections are reviewed.
+- Application build succeeds.
+- Type checking succeeds.
+- Automated tests pass.
+- Technical documentation is complete.
+- Source release contains all required files.
+- No fabricated production evidence exists.
+
+Actual hackathon submission readiness additionally requires:
+
+- Real Gemini connectivity.
+- Verified local repository baseline.
+- Five genuinely generated distinct task packages.
+- Actual Harbor 0.25.0 compatibility.
+- Five valid NOP outcomes.
+- Five valid Oracle outcomes.
+- Passing required regression evidence.
+- Complete inspectable sample packages.
+- Runnable source code.
+- Reproducible setup instructions.
+- Actual execution evidence.
+- Accurate technical explanation.
+- Working walkthrough demonstration.
+
+Report supplementary mutation, reproducibility and internal certification outcomes separately.
+
+Do not mark the complete project submission-ready while these mandatory requirements remain pending.
+
+## 23. Hosted runtime restrictions
+
+The current Google AI Studio environment lacks several local execution prerequisites.
+
+Do not attempt to bypass its restrictions.
+
+Do not leave the development session waiting indefinitely for unavailable operations.
+
+Complete all independently implementable source work.
+
+If actual generation and Docker execution are unavailable, provide a precise local execution handoff.
+
+Use existing local commands where possible. Verify exact command names and arguments.
+
+Ensure the exported project can be executed without depending on the AI Studio development environment.
+
+## 24. Final completion report
+
+After completing Phase 4, provide a factual release report containing:
+
+1. Final source implementation status.
+2. Phase 4 audit findings.
+3. Defects corrected.
+4. Created and modified files.
+5. Final application functionality.
+6. Local installation prerequisites.
+7. Exact local setup commands.
+8. Full pipeline execution command.
+9. Resume and troubleshooting commands.
+10. Actual build results.
+11. Actual TypeScript checking results.
+12. Actual automated test counts.
+13. Dependency audit findings.
+14. Actual Gemini connectivity status.
+15. Actual baseline verification status.
+16. Actual generated task count.
+17. Actual Harbor-validated task count.
+18. Actual internally certified task count.
+19. Actual mutation and reproducibility results.
+20. Submission archive paths and classifications.
+21. Remaining execution blockers.
+22. Final GitHub preparation status.
+23. Final documentation status.
+24. Official submission readiness decision.
+
+Use separate completion classifications:
+
+- SOURCE_IMPLEMENTATION_COMPLETE
+- RELEASE_SOURCE_READY
+- LOCAL_EXECUTION_REQUIRED
+- LIVE_GENERATION_VERIFIED
+- HARBOR_VALIDATION_VERIFIED
+- CERTIFIED_COLLECTION_COMPLETE
+- SUBMISSION_READY
+
+Only assign classifications supported by actual evidence.
+
+Conclude with the exact next steps the project owner must execute locally.
+
+Do not claim successful execution, generated tasks, completed validation or submission readiness without evidence.
+
+Begin the final BENCHFORGE AI Phase 4 implementation now. Preserve the existing project and complete all remaining release-hardening work.

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "workspaceDir": "./workspace",
+  "approvedRepository": {
+    "owner": "pallets",
+    "name": "click",
+    "url": "https://github.com/pallets/click",
+    "cloneUrl": "https://github.com/pallets/click.git",
+    "defaultBranch": "main",
+    "expectedTestRunner": "pytest"
+  },
+  "gemini": {
+    "defaultModel": "gemini-4-hydrogen",
+    "fallbackModel": null,
+    "maxConcurrentRequests": 2,
+    "requestTimeoutMs": 30000,
+    "maxRetries": 2,
+    "requestBudget": 100,
+    "tokenBudget": 500000
+  },
+  "generationDefaults": {
+    "targetTaskCount": 5,
+    "featureDevelopmentOnly": true,
+    "maxCandidateAttempts": 15,
+    "maxRepairAttempts": 2,
+    "randomSeed": 42,
+    "diversityThreshold": 0.75,
+    "mutationScoreThreshold": 0.8
+  },
+  "validationDefaults": {
+    "validationTimeoutMs": 300000,
+    "harborBuildTimeoutMs": 600000,
+    "mutationBudget": 8,
+    "mutationScoreThreshold": 0.8,
+    "repairBudget": 2,
+    "reproducibilityCount": 2,
+    "qualityThreshold": 85,
+    "maxValidationConcurrency": 1,
+    "allowAlternativeImplementationCheck": true
+  },
+  "harbor": {
+    "pinnedVersion": "0.25.0",
+    "pythonMinimum": "3.12"
+  }
+}

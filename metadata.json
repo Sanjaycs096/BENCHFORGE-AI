@@ -1,0 +1,6 @@
+{
+  "name": "BENCHFORGE AI",
+  "description": "Autonomous Quality-Gated Feature Task Factory for Reliable AI Coding Evaluation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

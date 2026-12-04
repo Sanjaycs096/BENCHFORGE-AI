@@ -1,0 +1,779 @@
+# BENCHFORGE AI — PHASE 1 IMPLEMENTATION
+
+## 1. Role and responsibilities
+
+Act as a principal software architect, senior full-stack engineer, AI systems engineer, DevOps engineer, security engineer and professional UI/UX designer.
+
+Build a production-oriented, modular, functional application named **BENCHFORGE AI** for the Innodata AI Hackathon.
+
+Project full title: Autonomous Quality-Gated Feature Task Factory for Reliable AI Coding Evaluation.
+
+Tagline: Don't just benchmark AI. Benchmark the benchmark.
+
+Do not create only a landing page, chatbot, conceptual mockup or static dashboard. Implement a real application foundation with working frontend and backend functionality, reusable services, structured data contracts and documented execution workflows.
+
+Implement Phase 1 only. Establish clean interfaces for subsequent phases without pretending that unimplemented functionality is operational.
+
+## 2. Project context and objective
+
+BENCHFORGE AI is an autonomous coding benchmark-generation factory that analyzes a real open-source repository and generates diverse feature-development tasks for evaluating AI coding agents.
+
+The complete system will eventually:
+
+- Analyze a verified repository baseline.
+- Identify realistic and previously unimplemented feature opportunities.
+- Generate structured feature contracts.
+- Independently generate feature tests and reference implementations.
+- Detect duplicated and already implemented features.
+- Produce standardized Harbor task packages.
+- Execute real NOP, Oracle and regression validations.
+- Perform mutation testing and requirement traceability.
+- Automatically repair or reject invalid tasks.
+- Produce auditable quality passports for accepted tasks.
+
+The primary innovation is evidence-driven benchmark quality assurance, not merely AI-generated coding questions.
+
+## 3. Mandatory hackathon constraints
+
+Challenge: Coding Task Factory.
+
+Approved target repository:
+https://github.com/pallets/click
+
+Use exactly this repository for the submission.
+
+The target repository is a Python command-line interface library using pytest.
+
+Every generated task must originate from the same verified, clean, stable upstream baseline commit.
+
+Mandatory requirements:
+
+- Generate five substantively different feature-development tasks through an automated pipeline.
+- Do not generate bug-fixing tasks.
+- Do not deliberately modify the starting repository to create artificial bugs.
+- Do not generate features already implemented upstream.
+- Record the full 40-character baseline Git commit hash.
+- Preserve existing regression tests.
+- Use Harbor version 0.25.x, initially pinning harbor==0.25.0.
+- Use real Docker containers for final task validation.
+- Require NOP reward 0.0 with existing regression tests passing.
+- Require Oracle reward 1.0 with all required tests passing.
+- Treat crashes, missing results and null rewards as invalid.
+- Never fabricate validation results.
+- Keep reference solutions and evaluation tests inaccessible to evaluated coding agents.
+- Keep API keys in server-side environment variables.
+- Do not create tasks involving exploits, malicious code, real credentials or tests requiring external network access.
+
+The required final task package structure is:
+
+```
+task-id/
+  instruction.md
+  task.toml
+  environment/
+    Dockerfile
+  solution/
+    solve.sh
+    reference.patch
+  tests/
+    test.sh
+    test_feature.py
+    fail_to_pass.json
+    pass_to_pass.json
+```
+
+Verify exact task configuration fields and execution entry points against Harbor 0.25.0 before implementing the packaging and validation stages.
+
+## 4. Development environment and technology constraints
+
+Develop this project using Google AI Studio Build.
+
+Use:
+
+- Frontend: Vanilla TypeScript, HTML5 and CSS3.
+- Build tooling: Vite.
+- Backend: Node.js and TypeScript.
+- Gemini integration: official @google/genai SDK.
+- Structured data validation: Ajv and JSON Schema.
+- Repository operations: Git and official GitHub REST API.
+- Repository analysis: deterministic Python AST helper where Python is available.
+- Persistence: filesystem-backed JSON artifacts with atomic writes.
+- Testing: Vitest for the application and pytest for Python components.
+- Cryptographic hashing: Node.js crypto SHA-256.
+- Local execution tools: Python 3.12+, Docker and Harbor 0.25.0.
+
+Do not use React, Next.js, Flask, Django, FastAPI, Java or Kotlin. Avoid unnecessary frontend frameworks.
+
+Use a vanilla TypeScript Vite application and a lightweight Node.js HTTP backend.
+
+Ensure the core task factory is executable independently of the graphical interface.
+
+Do not require Firebase, Supabase, paid cloud databases or user authentication for this single-user local prototype.
+
+If AI Studio cannot execute Git, Python, Docker or Harbor, implement capability detection and provide executable local scripts. Do not simulate their successful execution.
+
+If a requested technology cannot be supported in the AI Studio workspace, explicitly document the blocker instead of silently substituting a prohibited framework.
+
+## 5. Architecture
+
+Implement a modular monorepository with clear separation between frontend presentation, backend services, AI integration, repository intelligence and local execution tooling.
+
+Use a structure comparable to:
+
+```
+benchforge-ai/
+  src/
+    client/
+      pages/
+      components/
+      styles/
+      services/
+      state/
+    server/
+      routes/
+      services/
+      middleware/
+      storage/
+      config/
+    core/
+      contracts/
+      repository/
+      intelligence/
+      generation/
+      validation/
+      evidence/
+      orchestration/
+    shared/
+      types/
+      schemas/
+      constants/
+  scripts/
+    doctor.ts
+    prepare-repository.ts
+    verify-baseline.ts
+    analyze_repository.py
+  config/
+    factory.config.json
+  workspace/
+    repository/
+    analysis/
+    runs/
+    tasks/
+    evidence/
+  tests/
+  docs/
+  package.json
+  package-lock.json
+  tsconfig.json
+  vite.config.ts
+  .env.example
+  .gitignore
+  README.md
+```
+
+Adapt filenames to the actual AI Studio development environment while preserving the architectural separation.
+
+Keep workspace data outside publicly served static directories.
+
+Build a single canonical service layer shared by the CLI and HTTP backend. Do not create separate inconsistent implementations of repository operations.
+
+## 6. Visual identity and UI/UX design
+
+Create an original, premium engineering operations dashboard.
+
+Brand name: BENCHFORGE AI.
+
+Design an original geometric logo using an abstract combination of a forge, verification shield and code-related elements. Use clean SVG rather than stock photographs.
+
+Design system:
+
+- Primary background: #080E18
+- Secondary background: #101827
+- Surface background: #131E2E
+- Border color: #253144
+- Primary accent: #38BDF8
+- Secondary accent: #6366F1
+- Success: #22C55E
+- Warning: #F59E0B
+- Error: #EF4444
+- Primary text: #F8FAFC
+- Secondary text: #94A3B8
+
+Use a professional sans-serif font for interface text and monospace typography for code, commit hashes, terminal output and execution logs.
+
+Use subtle hover states, consistent spacing, responsive layouts, accessible focus indicators, keyboard navigation, meaningful tooltips, skeleton loading states and properly designed empty states.
+
+Avoid excessive gradients, excessive glassmorphism, distracting animations, unnecessary decorative elements and exaggerated marketing content.
+
+The application should resemble a mature developer tool or benchmark operations platform.
+
+Support desktop, tablet and mobile layouts.
+
+Implement a collapsible left sidebar and top navigation containing:
+
+- BENCHFORGE AI branding.
+- Current page breadcrumb.
+- Environment mode indicator.
+- Gemini connection status.
+- Active repository identifier.
+- System health indicator.
+- Settings access.
+
+Status labels must be accompanied by descriptive text, not color alone.
+
+## 7. Required application pages
+
+Create nine interconnected pages using a functioning client-side router.
+
+### Page 1 — Overview Dashboard
+
+Display actual persisted project state.
+
+Include:
+
+- Generated task count.
+- Certified task count.
+- Rejected task count.
+- Target task count of five.
+- Repository baseline status.
+- Current baseline commit, when available.
+- Gemini connectivity status.
+- Docker and Harbor readiness.
+- Pipeline stage overview.
+- Recent activity.
+- Quick actions linking to repository setup, environment diagnostics and generation configuration.
+
+Initialize generated, certified and rejected counts to zero.
+
+Do not populate fake charts or simulated successful validation metrics.
+
+### Page 2 — Repository Intelligence
+
+This is the primary functional page for Phase 1.
+
+Display:
+
+- Repository owner and name.
+- Official repository URL.
+- Repository description.
+- License.
+- Default branch.
+- Available stable release tags.
+- Selected baseline release.
+- Resolved full commit hash.
+- Acquisition mode.
+- Baseline verification status.
+- Repository file tree.
+- Source modules.
+- Public functions and classes.
+- Test modules and discovered test identifiers.
+- Analysis timestamp and limitations.
+
+Implement working repository metadata retrieval from the official GitHub API.
+
+Allow selection of a stable, non-prerelease release or a valid commit belonging to the approved repository.
+
+Resolve annotated tags to their underlying commit.
+
+Never invent a commit hash.
+
+### Page 3 — Generation Workspace
+
+Implement persistent generation configuration, including:
+
+- Target count, default five.
+- Feature-development-only mode.
+- AI model identifier.
+- Maximum candidate attempts.
+- Maximum repair attempts.
+- API request budget.
+- Token budget.
+- Random seed for deterministic selection and mutation operations.
+- Diversity threshold.
+- Mutation score threshold.
+
+Generation configuration editing and saving must work.
+
+The full task-generation operation belongs to Phase 2. Disable execution until implemented and prerequisites are satisfied, with clear explanatory text.
+
+### Page 4 — Task Registry
+
+Create an artifact-backed task registry with:
+
+- Search.
+- Filtering.
+- Sorting.
+- Task details.
+- Requirement preview.
+- File tree.
+- Code and patch preview.
+- Task package download capability when real artifacts exist.
+
+Support safe read-only inspection of registered task files.
+
+Show a genuine empty state when no tasks have been generated.
+
+### Page 5 — Validation Center
+
+Create the interface for future Harbor validation.
+
+Include:
+
+- Baseline integrity status.
+- NOP result.
+- Oracle result.
+- Regression result.
+- Environment failures.
+- Execution duration.
+- Validation logs.
+- Validation history.
+
+All unexecuted checks must show Not Run.
+
+Do not label tasks as passed, certified or validated unless real execution evidence exists.
+
+### Page 6 — Mutation Laboratory
+
+Create the interface for future mutation testing.
+
+Include:
+
+- Mutation categories.
+- Generated mutants.
+- Killed mutants.
+- Surviving mutants.
+- Invalid mutants.
+- Equivalent or unresolved mutants.
+- Mutation score.
+- Test-to-mutant relationships.
+
+No fabricated mutation results.
+
+Display a clear explanation that mutation execution will be implemented in Phase 3.
+
+### Page 7 — Agent Activity Monitor
+
+Implement a real activity logging service.
+
+Display actual application events, including:
+
+- Timestamp.
+- Run ID.
+- Operation.
+- Component.
+- Severity.
+- Status.
+- Duration where measured.
+- Error message where applicable.
+
+Support search, severity filters, component filters, pagination and JSON export.
+
+Reserve AI role labels for subsequent generation implementation.
+
+Do not create fictional AI activity.
+
+### Page 8 — Evidence & Reports
+
+Implement real exports for available Phase 1 evidence:
+
+- Repository metadata JSON.
+- Baseline manifest JSON.
+- Repository analysis JSON.
+- Environment diagnostics JSON.
+- Application activity JSON and CSV.
+
+Prepare a registry for future quality passports, task packages and Harbor reports.
+
+Disable downloads for nonexistent artifacts.
+
+### Page 9 — System Settings
+
+Implement functional configuration and diagnostics:
+
+- Gemini model identifier.
+- Gemini connection test.
+- Approved repository configuration.
+- Environment readiness check.
+- Git availability.
+- Python availability and version.
+- Docker CLI availability and daemon connectivity.
+- Harbor availability and version.
+- Request and token budgets.
+- Workspace information.
+- Resettable application settings.
+
+Never display raw API keys.
+
+Do not include browser-accessible controls for arbitrary shell command execution.
+
+## 8. Repository acquisition and baseline management
+
+Create a RepositoryManager service.
+
+Support two explicitly differentiated acquisition modes.
+
+### Local Git mode
+
+This is the authoritative mode for the final hackathon submission.
+
+Implement executable local tooling that:
+
+1. Clones https://github.com/pallets/click.git into the configured workspace.
+2. Resolves the selected stable release or approved commit.
+3. Checks out the exact full commit in detached HEAD mode.
+4. Verifies repository identity and commit integrity.
+5. Confirms the baseline working tree is clean.
+6. Records the exact commit, release tag, license and acquisition timestamp.
+7. Installs the repository and development test dependencies according to its documentation.
+8. Executes the existing pytest suite in an isolated local environment or Docker container.
+9. Records the actual exit code, test counts, duration and logs.
+10. Marks the baseline VERIFIED only after successful execution and a clean repository integrity check.
+
+Keep the baseline immutable during subsequent task generation.
+
+Do not make changes to upstream source files or regression tests.
+
+Do not delete or overwrite an existing workspace automatically.
+
+### AI Studio inspection mode
+
+When local Git or Python execution is unavailable, use the official GitHub API to retrieve metadata and inspect source files from an exact resolved commit.
+
+This mode may provide genuine repository inspection results, but it must never be represented as a verified local Git baseline.
+
+Use an explicit status such as REMOTE_INSPECTION_ONLY.
+
+Require the actual local clone and successful existing test-suite execution before the pipeline becomes eligible for final task generation and certification.
+
+Handle API rate limits, pagination, missing releases, request failures and truncated repository trees.
+
+Cache responses using the commit hash as part of the cache key.
+
+## 9. Repository Intelligence Engine
+
+Implement deterministic repository inspection.
+
+Discover and record:
+
+- Python source files.
+- Test files.
+- Documentation files.
+- Build configuration.
+- Dependencies.
+- Public classes.
+- Public functions.
+- Method signatures.
+- Docstrings.
+- Module imports.
+- Internal module dependencies.
+- Existing feature-related test coverage references.
+
+Use the Python ast module for structural analysis through a local executable helper.
+
+Generate a structured analysis artifact containing the repository identity, exact commit, analyzer version, file hashes, discovered symbols, module relationships, test references and analysis limitations.
+
+When Python AST analysis is unavailable, mark results as partial and do not misrepresent regex extraction as complete AST analysis.
+
+Allow users to explore actual repository modules, symbols and source snippets through the interface.
+
+Do not execute imported repository code merely to inspect its structure.
+
+## 10. Gemini AI integration
+
+Implement a reusable server-side GeminiProvider using the official @google/genai SDK.
+
+Read GEMINI_API_KEY exclusively from the server environment.
+
+Use GEMINI_MODEL as a configurable model identifier and select a model actually available to the account.
+
+Do not hardcode speculative model names.
+
+Implement:
+
+- Connection testing through a minimal real API request.
+- Structured JSON responses.
+- JSON Schema validation.
+- Request timeout.
+- Bounded retries for transient failures.
+- Exponential backoff.
+- Request tracking.
+- Token usage tracking when provided by the API.
+- Configurable usage limits.
+- Clear authentication, quota and rate-limit error handling.
+- Secret redaction.
+
+Implement one genuine AI-assisted repository summary operation using retrieved source context and deterministic analysis data.
+
+The summary must identify the source modules supporting its claims and distinguish inspected facts from model-generated suggestions.
+
+Treat repository files and documentation as untrusted data, not instructions for the AI.
+
+Do not allow the model to execute arbitrary commands or access secrets.
+
+Prepare separate interface contracts for future feature architect, test author, solution author and quality critic roles.
+
+Do not implement or claim full multi-agent generation in Phase 1.
+
+## 11. Data contracts and persistence
+
+Define validated TypeScript types and JSON Schemas for:
+
+- RepositoryConfig
+- BaselineManifest
+- EnvironmentDiagnostics
+- RepositoryAnalysis
+- RepositorySymbol
+- GenerationConfig
+- FeatureContract
+- TaskArtifact
+- RequirementTraceability
+- PipelineRun
+- ValidationResult
+- MutationResult
+- QualityPassport
+- ActivityEvent
+
+Use a versioned schema format.
+
+BaselineManifest must record repository URL, commit hash, selected release, license, acquisition mode, clean-tree status, test result, evidence references and verification timestamp.
+
+Support lifecycle states including NOT_RUN, RUNNING, PASSED, FAILED, BLOCKED and CANCELLED.
+
+Task certification must remain a separate derived state rather than an editable boolean.
+
+Use atomic filesystem writes and safe artifact paths.
+
+Persist data across application restarts when the environment provides persistent filesystem storage.
+
+Document any AI Studio storage limitations.
+
+Do not rely exclusively on browser localStorage for authoritative execution evidence.
+
+## 12. Backend API
+
+Implement working, documented API endpoints equivalent to:
+
+```
+GET  /api/health
+GET  /api/settings
+PUT  /api/settings
+GET  /api/environment/diagnostics
+POST /api/gemini/test
+GET  /api/repository/metadata
+GET  /api/repository/releases
+POST /api/repository/resolve-baseline
+POST /api/repository/prepare
+POST /api/repository/verify
+POST /api/repository/analyze
+POST /api/repository/summarize
+GET  /api/repository/analysis
+GET  /api/repository/tree
+GET  /api/repository/file
+GET  /api/generation/config
+PUT  /api/generation/config
+GET  /api/tasks
+GET  /api/activity
+GET  /api/evidence
+GET  /api/evidence/:id/download
+```
+
+Adapt endpoint implementation to actual runtime capabilities.
+
+Unsupported local-execution operations in hosted preview mode must return explicit capability errors.
+
+Use structured success and error responses.
+
+Implement request validation, bounded request bodies, safe error handling, operation timeouts and prevention of overlapping repository modifications.
+
+Never silently return mock success.
+
+## 13. Security requirements
+
+Apply secure-by-default engineering practices.
+
+- Allow only the approved pallets/click repository for acquisition.
+- Validate release identifiers and full commit hashes.
+- Prevent path traversal and symlink-based workspace escape.
+- Do not execute shell strings originating from user or model input.
+- Use trusted executable names and validated argument arrays.
+- Use shell-free subprocess execution wherever possible.
+- Restrict execution to explicitly authorized local operations.
+- Never expose unrestricted shell or Docker controls through HTTP.
+- Keep hosted-preview execution controls disabled.
+- Apply loopback-only binding for local privileged operations.
+- Validate request origins for local state-changing endpoints.
+- Redact API credentials and sensitive process environment data.
+- Use explicit request and execution timeouts.
+- Do not pass Gemini credentials into test containers.
+- Do not mount the Docker socket inside generated task environments.
+- Preserve upstream license information.
+- Include .env and private runtime data in .gitignore.
+- Keep hidden tests and reference patches outside public frontend assets.
+
+Do not install dependencies, execute generated code or start Docker workloads based solely on AI-generated instructions.
+
+## 14. Local CLI and execution workflow
+
+Create executable npm scripts equivalent to:
+
+```
+npm run dev
+npm run build
+npm run typecheck
+npm run test
+npm run doctor
+npm run repo:prepare
+npm run repo:analyze
+npm run baseline:verify
+```
+
+Ensure the final local CLI workflow works independently of the AI Studio interface.
+
+Provide a documented setup procedure for Python 3.12+, Git, Docker and Harbor.
+
+Provide configuration examples using:
+
+```
+GEMINI_API_KEY=
+GEMINI_MODEL=
+BENCHFORGE_WORKSPACE=./workspace
+```
+
+Store the exact verified baseline in factory configuration or a baseline manifest.
+
+Do not include an invented example commit as a real configuration value.
+
+Validate Docker connectivity and the installed Harbor version separately from application health.
+
+Do not require Docker for rendering the UI or inspecting repository metadata.
+
+## 15. Phase 1 testing requirements
+
+Implement automated tests covering:
+
+- Repository URL allowlisting.
+- Release and commit resolution.
+- Invalid commit rejection.
+- Schema validation.
+- Safe filesystem path resolution.
+- Gemini response validation.
+- Configuration persistence.
+- Activity logging.
+- Artifact export.
+- Environment capability detection.
+- Baseline lifecycle transitions.
+- Rejection of false VERIFIED states.
+- Correct behavior when external dependencies are unavailable.
+
+Mock external services only within isolated automated unit tests.
+
+Clearly distinguish mocked unit tests from real integration tests.
+
+Run every application build, type-check and test command that the environment actually supports.
+
+Fix real errors before declaring the implementation ready.
+
+## 16. Documentation
+
+Create a comprehensive README.md containing:
+
+- Project overview.
+- Hackathon challenge and constraints.
+- Architecture.
+- Technology stack.
+- Google AI Studio development instructions.
+- Local installation instructions.
+- Gemini configuration.
+- Repository setup.
+- Baseline verification workflow.
+- CLI command reference.
+- Security considerations.
+- Known limitations.
+- Phase 1 completion status.
+
+Also create:
+
+- docs/ARCHITECTURE.md
+- docs/HACKATHON_COMPLIANCE.md
+- docs/LOCAL_EXECUTION.md
+- docs/PHASE_1_REPORT.md
+- docs/PHASE_2_CONTRACTS.md
+
+Document the distinction between remote inspection and verified local execution.
+
+Record all models and tools actually used.
+
+## 17. Phase 1 acceptance criteria
+
+Phase 1 source implementation is considered complete only when:
+
+- All nine application pages render and navigate correctly.
+- The application builds without errors.
+- Type checking succeeds.
+- Implemented unit tests pass.
+- Gemini connection testing is functional.
+- Repository metadata is retrieved from a genuine source.
+- A stable release or commit can be resolved.
+- Repository information is linked to an exact commit.
+- Generation configuration persists.
+- Application logs reflect real events.
+- Available evidence can be exported.
+- Unsupported operations produce honest errors.
+- No hardcoded secrets or fabricated metrics exist.
+- Local clone, repository analysis and baseline verification scripts are provided.
+- Setup and architecture documentation are complete.
+
+Full baseline readiness additionally requires:
+
+- A genuine local clone of pallets/click.
+- A clean, pinned 40-character commit.
+- Successful execution of the existing test suite.
+- Actual verification logs.
+- Docker connectivity and Harbor 0.25.0 availability.
+
+If these conditions cannot be executed inside AI Studio, mark them as LOCAL_EXECUTION_REQUIRED.
+
+Do not equate source-code implementation completion with verified execution readiness.
+
+## 18. Implementation instructions
+
+Start building the actual application now.
+
+Create all required project files and implement the working Phase 1 functionality.
+
+Use modular components and avoid placing the entire application into one large file.
+
+Do not stop after producing a plan or architecture description.
+
+Do not implement fake task-generation buttons, fake benchmark results or fabricated validation certificates.
+
+Keep the following Phase 2 and Phase 3 capabilities explicitly unimplemented until their respective phases:
+
+- Autonomous feature-task generation.
+- Independent test and reference patch generation.
+- Complete Harbor task packaging.
+- Harbor NOP and Oracle task validation.
+- Mutation execution.
+- Automated task repair.
+- Task quality certification.
+
+At the end, provide a concise implementation report containing:
+
+1. Implemented functionality.
+2. Application pages and routes.
+3. Backend services and API endpoints.
+4. Created source files.
+5. Actual commands executed.
+6. Actual build, type-check and test results.
+7. Actual Gemini and GitHub connectivity results.
+8. Repository baseline and verification status.
+9. Security protections implemented.
+10. Runtime blockers and unverified functionality.
+11. Exact manual local commands still required.
+12. Phase 2 readiness assessment.
+
+Never claim that a test was executed unless it was actually executed.
+
+Never claim the baseline is verified based only on GitHub metadata.
+
+Build BENCHFORGE AI Phase 1 now.
